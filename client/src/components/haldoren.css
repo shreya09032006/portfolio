@@ -75,12 +75,13 @@ body.is-case .screen-hit{display:block}
 .fb .sleeve{position:absolute;left:150px;top:520px;width:282px;height:430px;border-radius:18px;border:3px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
 .fb .blank{position:absolute;left:172px;top:536px;width:238px;height:392px;background:#fff}
 .badge .card{position:absolute;left:172px;top:536px;width:238px;height:392px;padding:20px 16px 0 16px;color:#141615;font-family:'Inter Tight',system-ui,Arial,sans-serif}
-.card h4{font-size:30px;line-height:.95;font-weight:800;letter-spacing:-.5px}
-.card .yr{position:absolute;right:16px;top:62px;font-size:11px;font-weight:700}
+.card h4{font-size:17px;line-height:1;white-space:nowrap;margin-top:6px;font-weight:800;letter-spacing:-.5px}
+.card .yr{position:absolute;right:16px;top:50px;font-size:11px;font-weight:700}
 .card .role{margin-top:12px;padding-top:5px;border-top:1px solid #222;font-size:9.5px;font-weight:700;letter-spacing:.2px}
-.card .ph{width:92px;height:112px;margin:12px auto;border-radius:6px;background-color:#dfe4e1;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.card .row{display:flex;justify-content:space-between;align-items:flex-end;font-size:9px;font-weight:700;padding:6px 0 3px;border-bottom:1.5px dotted #333}
-.card .row b{font-weight:600}
+.card .ph{width:98px;height:118px;margin:12px auto 8px;border-radius:6px;background-color:#dfe4e1;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.card .row{display:flex;flex-direction:column;align-items:flex-start;padding:7px 0 0;border:0}
+.card .row span{font-size:8.5px;font-weight:700;letter-spacing:.8px;color:#6b726e}
+.card .row b{display:block;margin:2px 0 0;font-size:14px;font-weight:700;text-align:left;white-space:nowrap}
 .badge .hit{position:absolute;left:160px;top:470px;width:262px;height:440px;pointer-events:auto;cursor:grab}
 
 .script{left:70px;top:196px;font-family:'Caveat Brush','Segoe Script',cursive;font-size:68px;line-height:1;color:#fff;letter-spacing:-.5px;transform:rotate(-8deg);transform-origin:0 50%;text-shadow:0 2px 14px rgba(0,0,0,.35);z-index:6;white-space:nowrap}

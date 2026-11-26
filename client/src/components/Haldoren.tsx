@@ -69,17 +69,17 @@ export default function Haldoren() {
           </div>
           <div className="card">
             <h4>
-              DESIGNER
+              AI-ML &amp;
               <br />
-              CARD
+              CLOUD ENGINEER
             </h4>
             <div className="yr">2026</div>
-            <div className="role">ART DIRECTOR // DESIGNER</div>
+            <div className="role">ENGINEER // PORTFOLIO</div>
             <div className="ph" />
-            <div className="row"><span>NAME</span><b>E. HALDOREN</b></div>
-            <div className="row"><span>FOCUS</span><b>MOTION DESIGN</b></div>
-            <div className="row"><span>TG</span><b>@HALDOREN.MOTION</b></div>
-            <div className="row"><span>EMAIL</span><b>HI@HALDOREN.STUDIO</b></div>
+            <div className="row"><span>NAME</span><b>Shreya Mhatre</b></div>
+            <div className="row"><span>FOCUS</span><b>AI-ML &amp; Cloud Engineer</b></div>
+            <div className="row"><span>COLLEGE</span><b>Pillai College of Engineering</b></div>
+            <div className="row"><span>EMAIL</span><b>mhatreshreya111@gmail.com</b></div>
           </div>
           <div className="hit" />
         </div>
