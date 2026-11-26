@@ -267,7 +267,7 @@ async function toHero(){
     /* bring the portrait back first so nothing below can leave it hidden */
     plate.style.visibility='visible';
     plate.getAnimations().forEach(a=>a.cancel()); cut.getAnimations().forEach(a=>a.cancel());
-    cut.style.opacity='';
+    cut.style.opacity='1';
     cut.animate([{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'scale(1)'}],{duration:D(700),delay:D(150),easing:EASE,fill:'both'});
     frame.style.setProperty('--glide','.9s'); frame.classList.add('glide');
     computeHeroLap(pose('hero'));
@@ -281,7 +281,7 @@ async function toHero(){
     heroIn();
     await la.finished.catch(()=>{});
     lap.style.transform=heroT; la.cancel(); lapw.getAnimations().forEach(x=>x.cancel()); lapw.style.opacity='0';
-    await wait(D(1100));  /* let the ID card finish dropping before input is accepted again */
+    await wait(D(300));  /* let the ID card finish dropping before input is accepted again */
   } finally {
     plate.getAnimations().forEach(a=>a.cancel());
     caseplate.getAnimations().forEach(a=>a.cancel()); caseplate.style.opacity=0;
@@ -292,9 +292,10 @@ async function toHero(){
 }
 function heroIn(){
   const h=hel(), o={duration:700,fill:'forwards'};
-  anim(h.wm,[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],o);
-  anim(h.script,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],Object.assign({},o,{delay:250,easing:'cubic-bezier(.5,0,.3,1)'}));
+  const a1=anim(h.wm,[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],o);
+  const a2=anim(h.script,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],Object.assign({},o,{fill:'both',delay:250,easing:'cubic-bezier(.5,0,.3,1)'}));
   const b=anim(h.badge,[{opacity:0,transform:'translateY(-110%) rotate(6deg)'},{opacity:1,transform:'translateY(0) rotate(-2deg)',offset:.7},{opacity:1,transform:'rotate(0)'}],{duration:1100,fill:'forwards'});
+  [[a1,h.wm],[a2,h.script],[b,h.badge]].forEach(([x,e])=>x.finished.then(()=>{ e.classList.remove('pre'); e.style.opacity='1'; }).catch(()=>{}));
   b.finished.then(()=>{ b.cancel(); startSway(); }).catch(()=>{});
 }
 
