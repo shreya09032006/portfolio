@@ -165,7 +165,7 @@ async function toCase(){
   heroOut(); await wait(D(330));
   diving=true; stopBob();
   if(RM){
-    place('case'); lap.style.transform=CASE_T;
+    place('case'); lap.style.transform=CASE_T; lapw.style.opacity='1';
     plate.style.visibility='hidden'; cut.style.opacity=0;
     caseplate.animate([{opacity:0},{opacity:1}],{duration:0,fill:'forwards'});
     return arriveCase();
@@ -179,8 +179,9 @@ async function toCase(){
   cut.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.5) translateY(6%)'}],{duration:1050,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
   const mid=T(-120,60,2,-8,2,.8);
   const la=lap.animate([{transform:from},{transform:mid,offset:.62},{transform:CASE_T}],{duration:1600,easing:SMOOTH,fill:'forwards'});
+  const lf=lapw.animate([{opacity:0},{opacity:1,offset:.28},{opacity:1}],{duration:1600,fill:'forwards'});
   await la.finished.catch(()=>{});
-  lap.style.transform=CASE_T; la.cancel();
+  lap.style.transform=CASE_T; la.cancel(); lapw.style.opacity='1'; lf.cancel();
   plate.style.visibility='hidden'; plate.getAnimations().forEach(a=>a.cancel());
   cut.getAnimations().forEach(a=>a.cancel()); cut.style.opacity=0;
   caseplate.getAnimations().forEach(a=>a.cancel()); caseplate.style.opacity=1;
@@ -261,11 +262,11 @@ async function toHero(){
   caseplate.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(12px)'}],{duration:D(800),easing:SMOOTH,fill:'forwards'});
   plate.animate([{transform:'scale(1.12)',filter:'blur(8px)'},{transform:'scale(1)',filter:'blur(0px)'}],{duration:D(900),easing:EASE,fill:'both'});
   const la=lap.animate([{transform:CASE_T},{transform:heroT}],{duration:D(900),easing:SMOOTH,fill:'forwards'});
+  const lf=lapw.animate([{opacity:1},{opacity:0}],{duration:D(900),easing:SMOOTH,fill:'forwards'});
   await wait(D(250));
   heroIn();
   await la.finished.catch(()=>{});
-  lap.style.transform=heroT; la.cancel();
-  startBob();
+  lap.style.transform=heroT; la.cancel(); lapw.style.opacity='0'; lf.cancel();
   await wait(D(100));
   plate.getAnimations().forEach(a=>a.cancel()); cut.getAnimations().forEach(a=>a.cancel());
   caseplate.getAnimations().forEach(a=>a.cancel()); caseplate.style.opacity=0;
@@ -332,7 +333,7 @@ window.__hal={toCase,toHero,swapTo,get mode(){return mode},get busy(){return bus
     stopBob(); stopSway();
     host.getAnimations({subtree:true}).forEach(a=>a.cancel());
     vids.forEach(v=>{v.pause();});
-    mbInner.remove();
+    mbInner.remove(); lapw.style.opacity='';
     document.body.classList.remove('is-case','busy');
     delete root.dataset.in;
     preEls.forEach(e=>e.classList.add('pre'));

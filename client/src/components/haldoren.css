@@ -45,11 +45,11 @@ a{color:inherit;text-decoration:none}
     linear-gradient(180deg,#1b4a34 0%,#1b4a34 34%,#2f6a50 64%,#7fb79d 90%,#a5d6c0 100%)}
 
 .wm{left:0;top:0;width:1440px;height:260px;overflow:visible;z-index:3}
-.wm text{font-family:'Inter Tight',system-ui,Arial,sans-serif;font-weight:900;font-size:268px;letter-spacing:-6px}
+.wm text{font-family:'Inter Tight',system-ui,Arial,sans-serif;font-weight:900;font-size:205px;letter-spacing:-6px}
 .cut{left:429px;top:37.5px;width:581.25px;height:772.5px;z-index:4;transform-origin:50% 38%;pointer-events:none;user-select:none}
 
 /* laptop (CSS-built, lives in frame units) */
-.lapw{left:218px;top:79px;width:1004px;height:683px;z-index:5}
+.lapw{left:218px;top:79px;width:1004px;height:683px;z-index:5;opacity:0}
 .lap{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
 .lap .lid{position:absolute;left:34px;top:0;width:936px;height:640px;border-radius:20px 20px 6px 6px;background:#07090a;border:3px solid #c5cacd;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .lap .glass{position:absolute;left:54.8px;top:23.7px;width:894.4px;height:604.7px;border-radius:3px;background:linear-gradient(160deg,#0a0f0d 0%,#050807 60%,#0a100e 100%);overflow:hidden}
@@ -83,7 +83,7 @@ body.is-case .screen-hit{display:block}
 .card .row b{font-weight:600}
 .badge .hit{position:absolute;left:160px;top:470px;width:262px;height:440px;pointer-events:auto;cursor:grab}
 
-.script{left:70px;top:148px;font-family:'Caveat Brush','Segoe Script',cursive;font-size:82px;line-height:1;color:#fff;letter-spacing:-.5px;transform:rotate(-8deg);transform-origin:0 50%;text-shadow:0 2px 14px rgba(0,0,0,.18);z-index:6;white-space:nowrap}
+.script{left:70px;top:196px;font-family:'Caveat Brush','Segoe Script',cursive;font-size:68px;line-height:1;color:#fff;letter-spacing:-.5px;transform:rotate(-8deg);transform-origin:0 50%;text-shadow:0 2px 14px rgba(0,0,0,.35);z-index:6;white-space:nowrap}
 
 /* ---------- viewport UI ---------- */
 .ui{position:fixed;inset:0;z-index:20;pointer-events:none}
@@ -149,8 +149,8 @@ body.is-case .nav-case.dim{opacity:.45}
   body.is-case .t3,body.is-case .t4{visibility:hidden}
   .logo{display:none}
   .m-wm{position:absolute;left:3vw;width:94vw;top:calc(12px + 96*var(--n));height:auto;overflow:visible;z-index:-1}
-  .m-wm text{font-family:'Inter Tight',system-ui,Arial,sans-serif;font-weight:900;font-size:268px;letter-spacing:-6px}
-  .m-script{position:absolute;right:6vw;top:calc(12px + 96*var(--n) + 14vw);font-family:'Caveat Brush','Segoe Script',cursive;font-size:15vw;line-height:1;color:#fff;transform:rotate(-7deg);text-shadow:0 2px 10px rgba(0,0,0,.2);z-index:-1;white-space:nowrap}
+  .m-wm text{font-family:'Inter Tight',system-ui,Arial,sans-serif;font-weight:900;font-size:205px;letter-spacing:-6px}
+  .m-script{position:absolute;left:6vw;top:calc(12px + 96*var(--n) + 14vw);font-family:'Caveat Brush','Segoe Script',cursive;font-size:10.5vw;line-height:1;text-align:left;color:#fff;transform:rotate(-7deg);text-shadow:0 2px 10px rgba(0,0,0,.35);z-index:-1;white-space:nowrap}
   .m-badge{position:absolute;right:2vw;top:calc(12px + 96*var(--n) + 9vw);width:27vw;height:calc(27vw*1030/582);z-index:-1;pointer-events:none}
   .m-badge .badge{display:block;position:absolute;left:0;top:0;scale:var(--mbs);translate:calc(-288px + 13.5vw) 0}
   .hint{bottom:18px;font-size:11px}

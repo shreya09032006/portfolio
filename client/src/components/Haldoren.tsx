@@ -27,7 +27,7 @@ export default function Haldoren() {
           id="wm"
           viewBox="0 0 1440 260"
           preserveAspectRatio="none"
-          aria-label="Haldoren"
+          aria-label="Shreya Mhatre"
         >
           <defs>
             <linearGradient id="wmg" x1="0" y1="0" x2="0" y2="1">
@@ -37,7 +37,7 @@ export default function Haldoren() {
             </linearGradient>
           </defs>
           <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">
-            HALDOREN
+            SHREYA MHATRE
           </text>
         </svg>
 
@@ -84,7 +84,7 @@ export default function Haldoren() {
           <div className="hit" />
         </div>
 
-        <div className="script pre" id="script">motion-design</div>
+        <div className="script pre" id="script">AI-ML &amp;<br />Cloud Engineer</div>
         <div className="screen-hit" id="screenHit" />
       </div>
 
@@ -104,10 +104,10 @@ export default function Haldoren() {
             </linearGradient>
           </defs>
           <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#wmg2)">
-            HALDOREN
+            SHREYA MHATRE
           </text>
         </svg>
-        <div className="m-only m-script pre" id="mscript" aria-hidden="true">motion-design</div>
+        <div className="m-only m-script pre" id="mscript" aria-hidden="true">AI-ML &amp;<br />Cloud Engineer</div>
         <div className="m-only m-badge pre" id="mbadge" aria-hidden="true" />
 
         <button className="tag t1 pre" id="t1">my studio</button>
