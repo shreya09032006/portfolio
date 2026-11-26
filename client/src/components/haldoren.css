@@ -102,8 +102,8 @@ body.is-case .screen-hit{display:block}
 .t4{left:calc(378*var(--n));right:auto;top:calc(7*var(--n))}
 .logo{position:absolute;left:50%;top:calc(14*var(--n));transform:translateX(-50%);font-weight:600;font-size:calc(19*var(--n));letter-spacing:.14em;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 body.is-case .logo{opacity:1;pointer-events:auto}
-.hint{position:absolute;left:50%;bottom:calc(22*var(--n));transform:translateX(-50%);display:flex;align-items:center;gap:calc(12*var(--n));font-size:calc(12*var(--n));letter-spacing:.18em;text-transform:uppercase;font-weight:600;white-space:nowrap}
-.hint .line{position:relative;display:block;width:calc(1.5*var(--n));height:calc(22*var(--n));background:rgba(255,255,255,.35);overflow:hidden;flex:none}
+.hint{position:absolute;left:50%;bottom:calc(22*var(--n));transform:translateX(-50%);display:flex;align-items:center;gap:calc(12*var(--n));font-size:calc(14*var(--n));letter-spacing:.16em;text-transform:uppercase;font-weight:700;white-space:nowrap;color:#fff;padding:calc(11*var(--n)) calc(22*var(--n));border-radius:calc(30*var(--n));background:rgba(8,38,26,.88);box-shadow:0 calc(4*var(--n)) calc(18*var(--n)) rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.18);z-index:8}
+.hint .line{display:none!important;position:relative;display:block;width:calc(1.5*var(--n));height:calc(22*var(--n));background:rgba(255,255,255,.4);overflow:hidden;flex:none}
 .hint .line::after{content:'';position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:drip 1.6s cubic-bezier(.6,0,.4,1) infinite}
 @keyframes drip{to{top:100%}}
 body.is-case .hint,body.busy .hint{visibility:hidden}
@@ -158,7 +158,7 @@ body.is-case .nav-case.dim{opacity:.45}
   .m-script{position:absolute;left:6vw;top:calc(12px + 96*var(--n) + 14vw);font-family:'Caveat Brush','Segoe Script',cursive;font-size:10.5vw;line-height:1;text-align:left;color:#fff;transform:rotate(-7deg);text-shadow:0 2px 10px rgba(0,0,0,.35);z-index:-1;white-space:nowrap}
   .m-badge{position:absolute;right:2vw;top:calc(12px + 96*var(--n) + 9vw);width:27vw;height:calc(27vw*1030/582);z-index:-1;pointer-events:none}
   .m-badge .badge{display:block;position:absolute;left:0;top:0;scale:var(--mbs);translate:calc(-288px + 13.5vw) 0}
-  .hint{bottom:18px;font-size:11px}
+  .hint{bottom:18px;font-size:12px;padding:9px 18px;border-radius:24px}
   .hint .line{width:1.5px;height:22px}
   .ticket{left:0;right:0;margin:0 auto;top:62px;width:min(86vw,360px);height:auto;padding:22px 26px 16px 36px;border-radius:3px}
   .ticket h2{font-size:38px}
