@@ -110,10 +110,13 @@ export default function Haldoren() {
         <div className="m-only m-script pre" id="mscript" aria-hidden="true">AI-ML &amp;<br />Cloud Engineer</div>
         <div className="m-only m-badge pre" id="mbadge" aria-hidden="true" />
 
-        <button className="tag t1 pre" id="t1">my studio</button>
-        <button className="tag t2 pre" id="t2">portfolio</button>
-        <a className="tag t3 pre" id="t3" href="#contacts">contacts</a>
-        <a className="tag t4 pre" id="t4" href="#discuss">discuss a project</a>
+        <div className="navrow">
+          <button className="tag t1 pre" id="t1">my studio</button>
+          <a className="tag t4 pre" id="t4" href="#discuss">discuss a project</a>
+          <a className="tag t3 pre" id="t3" href="#academics">academics</a>
+          <a className="tag t5 pre" id="t5" href="#experience">experience</a>
+          <a className="tag t6 pre" id="t6" href="#contact">contact</a>
+        </div>
 
         <button className="logo" id="logo">HALDOREN</button>
 

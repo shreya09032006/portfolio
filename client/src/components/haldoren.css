@@ -92,10 +92,13 @@ body.is-case .screen-hit{display:block}
   transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s cubic-bezier(.2,.8,.2,1)}
 .tag:hover{transform:translateY(calc(-2*var(--n))) rotate(-1.5deg);box-shadow:0 calc(5*var(--n)) 0 rgba(0,0,0,.22),0 calc(10*var(--n)) calc(18*var(--n)) rgba(0,0,0,.2)}
 .tag:active{transform:translateY(var(--n));box-shadow:0 var(--n) 0 rgba(0,0,0,.18),0 calc(3*var(--n)) calc(8*var(--n)) rgba(0,0,0,.16)}
+.tag{border-radius:calc(18*var(--n))}
+.navrow{position:absolute;left:calc(30*var(--n));top:calc(7*var(--n));display:flex;gap:calc(10*var(--n));pointer-events:none}
+.navrow .tag{position:relative;left:auto;right:auto;top:auto}
 .t1{left:calc(30*var(--n));top:calc(7*var(--n))}
-.t2{left:calc(233*var(--n));top:calc(7*var(--n))}
-.t3{right:calc(244*var(--n));top:calc(7*var(--n))}
-.t4{right:calc(32*var(--n));top:calc(7*var(--n))}
+.t2{left:calc(152*var(--n));top:calc(7*var(--n))}
+.t3{left:calc(264*var(--n));right:auto;top:calc(7*var(--n))}
+.t4{left:calc(378*var(--n));right:auto;top:calc(7*var(--n))}
 .logo{position:absolute;left:50%;top:calc(14*var(--n));transform:translateX(-50%);font-weight:600;font-size:calc(19*var(--n));letter-spacing:.14em;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 body.is-case .logo{opacity:1;pointer-events:auto}
 .hint{position:absolute;left:50%;bottom:calc(22*var(--n));transform:translateX(-50%);display:flex;align-items:center;gap:calc(12*var(--n));font-size:calc(12*var(--n));letter-spacing:.18em;text-transform:uppercase;font-weight:600;white-space:nowrap}
@@ -141,12 +144,13 @@ body.is-case .nav-case.dim{opacity:.45}
   .stage.m-case::before{opacity:1}
   .frame .wm,.frame .script,.frame>.badge{display:none}
   .m-only{display:block}
-  .tag{height:30px;padding:0 12px;font-size:13px}
+  .tag{height:30px;padding:0 12px;font-size:13px;border-radius:15px}
+  .navrow{left:12px;top:12px;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 24px)}
   .t1{left:12px;top:12px}
-  .t2{left:auto;right:12px;top:12px}
+  .t2{left:104px;right:auto;top:12px}
   .t3{left:12px;right:auto;top:calc(12px + 44*var(--n))}
-  .t4{right:12px;top:calc(12px + 44*var(--n))}
-  body.is-case .t3,body.is-case .t4{visibility:hidden}
+  .t4{left:104px;right:auto;top:calc(12px + 44*var(--n))}
+  body.is-case .t3,body.is-case .t5,body.is-case .t6{visibility:hidden}
   .logo{display:none}
   .m-wm{position:absolute;left:3vw;width:94vw;top:calc(12px + 96*var(--n));height:auto;overflow:visible;z-index:-1}
   .m-wm text{font-family:'Inter Tight',system-ui,Arial,sans-serif;font-weight:900;font-size:205px;letter-spacing:-6px}

@@ -37,7 +37,7 @@ const wm=$('#wm'), cut=$('#cut'), lapw=$('#lapw'), lap=$('#lap'), badge=$('#badg
 const screen=$('#screen'), flash=$('#flash'), screenHit=$('#screenHit');
 const mwm=$('#mwm'), mscript=$('#mscript'), mbadge=$('#mbadge');
 const ticket=$('#ticket'), desc=$('#desc'), prevBtn=$('#prev'), nextBtn=$('#next');
-const tags=[$('#t1'),$('#t2'),$('#t3'),$('#t4')], hint=$('#hint');
+const tags=[$('#t1'),$('#t4'),$('#t3'),$('#t5'),$('#t6')], hint=$('#hint');
 const vids=$$('.screen video'); vids.forEach(v=>{v.muted=true;});
 
 /* badge image + head-and-shoulders photo from the cutout */
@@ -324,10 +324,11 @@ L(window).addEventListener('keydown',e=>{
   else if(k==='ArrowLeft'){ if(mode==='case'){ e.preventDefault(); prev(); } }
 });
 L($('#t1')).addEventListener('click',()=>{ if(mode==='case') toHero(); });
-L($('#t2')).addEventListener('click',()=>{ if(mode==='hero') toCase(); });
 L($('#logo')).addEventListener('click',()=>{ toHero(); });
 L($('#t3')).addEventListener('click',e=>e.preventDefault());
 L($('#t4')).addEventListener('click',e=>e.preventDefault());
+L($('#t5')).addEventListener('click',e=>e.preventDefault());
+L($('#t6')).addEventListener('click',e=>e.preventDefault());
 L(prevBtn).addEventListener('click',prev);
 L(nextBtn).addEventListener('click',()=>{ if(!busy&&mode==='case') swapTo((cur+1)%CASES.length); });
 L(screenHit).addEventListener('click',()=>{ if(!busy&&mode==='case') swapTo((cur+1)%CASES.length); });
