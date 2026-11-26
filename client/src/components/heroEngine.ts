@@ -243,34 +243,52 @@ async function swapTo(k){
   playOnly(k); caseIn(k,false); ensure((k+1)%CASES.length);
   await wait(D(520)); busy=false;
 }
+let holds=[];
+function pinHero(){
+  plate.style.visibility='visible';
+  cut.getAnimations().forEach(x=>x.cancel()); cut.style.opacity='1'; cut.style.transform='';
+  [wm,script,mwm,mscript,mbadge,badge,mbInner].forEach(e=>{ if(e) e.classList.remove('pre'); });
+  if(!isMobile) fitHero(pose('hero'));
+  holds.forEach(x=>x.cancel()); holds=[];
+  [badge,mbadge,mbInner].forEach(e=>{
+    e.style.opacity='1'; e.style.visibility='visible'; e.style.display='';
+    const k=e.animate([{opacity:1},{opacity:1}],{duration:1,fill:'forwards'}); k.__keep=true; holds.push(k);
+  });
+}
 async function toHero(){
   if(busy||mode!=='case') return; busy=true; document.body.classList.add('busy'); diving=true;
-  caseOut(); vids.forEach(v=>v.pause());
-  const so=screen.animate([{opacity:1},{opacity:0}],{duration:D(300),fill:'forwards'});
-  await so.finished.catch(()=>{});
-  screen.getAnimations().forEach(a=>a.cancel()); screen.style.opacity=0;
-  vids.forEach(v=>{ v.getAnimations().forEach(a=>a.cancel()); v.style.opacity=0; v.style.transform=''; });
-  document.body.classList.remove('is-case'); mode='hero';
-  frame.style.setProperty('--glide','.9s'); frame.classList.add('glide');
-  computeHeroLap(pose('hero'));
-  place('hero');
-  plate.style.visibility='visible';
-  plate.getAnimations().forEach(a=>a.cancel()); cut.getAnimations().forEach(a=>a.cancel());
-  cut.style.opacity='';
-  cut.animate([{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'scale(1)'}],{duration:D(700),delay:D(150),easing:EASE,fill:'both'});
-  caseplate.getAnimations().forEach(a=>a.cancel());
-  caseplate.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(12px)'}],{duration:D(800),easing:SMOOTH,fill:'forwards'});
-  plate.animate([{transform:'scale(1.12)',filter:'blur(8px)'},{transform:'scale(1)',filter:'blur(0px)'}],{duration:D(900),easing:EASE,fill:'both'});
-  const la=lap.animate([{transform:CASE_T},{transform:heroT}],{duration:D(900),easing:SMOOTH,fill:'forwards'});
-  const lf=lapw.animate([{opacity:1},{opacity:0}],{duration:D(900),easing:SMOOTH,fill:'forwards'});
-  await wait(D(250));
-  heroIn();
-  await la.finished.catch(()=>{});
-  lap.style.transform=heroT; la.cancel(); lapw.style.opacity='0'; lf.cancel();
-  await wait(D(100));
-  plate.getAnimations().forEach(a=>a.cancel()); cut.getAnimations().forEach(a=>a.cancel());
-  caseplate.getAnimations().forEach(a=>a.cancel()); caseplate.style.opacity=0;
-  frame.classList.remove('glide'); diving=false; busy=false; document.body.classList.remove('busy');
+  try{
+    caseOut(); vids.forEach(v=>v.pause());
+    const so=screen.animate([{opacity:1},{opacity:0}],{duration:D(300),fill:'forwards'});
+    await so.finished.catch(()=>{});
+    screen.getAnimations().forEach(a=>a.cancel()); screen.style.opacity=0;
+    vids.forEach(v=>{ v.getAnimations().forEach(a=>a.cancel()); v.style.opacity=0; v.style.transform=''; });
+    document.body.classList.remove('is-case'); mode='hero';
+    /* bring the portrait back first so nothing below can leave it hidden */
+    plate.style.visibility='visible';
+    plate.getAnimations().forEach(a=>a.cancel()); cut.getAnimations().forEach(a=>a.cancel());
+    cut.style.opacity='';
+    cut.animate([{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'scale(1)'}],{duration:D(700),delay:D(150),easing:EASE,fill:'both'});
+    frame.style.setProperty('--glide','.9s'); frame.classList.add('glide');
+    computeHeroLap(pose('hero'));
+    place('hero');
+    caseplate.getAnimations().forEach(a=>a.cancel());
+    caseplate.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(12px)'}],{duration:D(800),easing:SMOOTH,fill:'forwards'});
+    plate.animate([{transform:'scale(1.12)',filter:'blur(8px)'},{transform:'scale(1)',filter:'blur(0px)'}],{duration:D(900),easing:EASE,fill:'both'});
+    const la=lap.animate([{transform:CASE_T},{transform:heroT}],{duration:D(900),easing:SMOOTH,fill:'forwards'});
+    lapw.animate([{opacity:1},{opacity:0}],{duration:D(900),easing:SMOOTH,fill:'forwards'});
+    await wait(D(250));
+    heroIn();
+    await la.finished.catch(()=>{});
+    lap.style.transform=heroT; la.cancel(); lapw.getAnimations().forEach(x=>x.cancel()); lapw.style.opacity='0';
+    await wait(D(1100));  /* let the ID card finish dropping before input is accepted again */
+  } finally {
+    plate.getAnimations().forEach(a=>a.cancel());
+    caseplate.getAnimations().forEach(a=>a.cancel()); caseplate.style.opacity=0;
+    pinHero();
+    if(!swayAnim) startSway();
+    frame.classList.remove('glide'); diving=false; busy=false; document.body.classList.remove('busy');
+  }
 }
 function heroIn(){
   const h=hel(), o={duration:700,fill:'forwards'};
