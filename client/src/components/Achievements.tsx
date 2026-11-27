@@ -21,8 +21,6 @@ export default function Achievements() {
 
   return (
     <div className="ach">
-      <div className="pg-bgword" aria-hidden>TOPPER</div>
-
       <div className="ach-head">
         <p className="pg-kicker pg-in" style={{ '--d': 0 } as CSSProperties}>Recognition · Computer Engineering Department</p>
         <h1 className="pg-title pg-in" style={{ '--d': 1 } as CSSProperties}>ACHIEVEMENTS</h1>
@@ -52,13 +50,6 @@ export default function Achievements() {
             </figcaption>
           </figure>
         ))}
-      </div>
-
-      <div className="ach-line pg-in" style={{ '--d': 9 } as CSSProperties}>
-        <div className="al-track"><i /></div>
-        <div className="al-node on"><span /><b>2024–25</b><small>First Year · Rank 2</small></div>
-        <div className="al-node on"><span /><b>2025–26</b><small>Second Year · Rank 2</small></div>
-        <div className="al-node next"><span /><b>2026–27</b><small>Third Year · in progress</small></div>
       </div>
 
       {view && (

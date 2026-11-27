@@ -36,7 +36,7 @@ function useCount(to: number, dur = 1500, delay = 700, dec = 2) {
 /* SGPI line across all 8 semesters; the ones not written yet sit hollow on the baseline */
 function Spark() {
   const small = useSmall()
-  const W = small ? 520 : 900, H = small ? 230 : 190, px = small ? 30 : 40, py = 40
+  const W = small ? 520 : 1200, H = small ? 230 : 160, px = small ? 30 : 46, py = 40
   const min = 9.2, max = 10.1
   const X = (i: number) => px + (i * (W - px * 2)) / (TOTAL_SEMS - 1)
   const Y = (v: number) => H - py - ((v - min) / (max - min)) * (H - py * 2)
@@ -106,8 +106,6 @@ export default function Academics({ go }: Props) {
 
   return (
     <div className="ac">
-      <div className="pg-bgword" aria-hidden>ACADEMICS</div>
-
       <div className="ac-left">
         <p className="pg-kicker pg-in" style={{ '--d': 0 } as CSSProperties}>Pillai College of Engineering · B.Tech Computer Engineering</p>
         <h1 className="pg-title pg-in" style={{ '--d': 1 } as CSSProperties}>ACADEMICS</h1>
@@ -175,11 +173,12 @@ export default function Academics({ go }: Props) {
           )
         })}
       </div>
+      </div>
+
       <div className="ac-spark pg-in" style={{ '--d': 8 } as CSSProperties}>
-  <div className="ac-spark-h"><span>SGPI trend</span><span>{SEMS.length} of {TOTAL_SEMS} semesters</span></div>
+          <div className="ac-spark-h"><span>SGPI trend</span><span>{SEMS.length} of {TOTAL_SEMS} semesters</span></div>
           <Spark />
         </div>
-      </div>
 
       {view && (
         <Lightbox
