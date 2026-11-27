@@ -1,0 +1,158 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import Academics from './Academics'
+import Achievements from './Achievements'
+import './pages.css'
+
+export type PageId = 'academics' | 'achievements'
+type Layer = { id: PageId; key: number; x: number; y: number; closing?: boolean }
+type NavItem = { id: string; label: string; page?: PageId }
+
+const NAV: NavItem[] = [
+  { id: 'studio', label: 'my studio' },
+  { id: 'discuss', label: 'discuss a project' },
+  { id: 'academics', label: 'academics', page: 'academics' },
+  { id: 'achievements', label: 'achievements', page: 'achievements' },
+  { id: 'experience', label: 'experience' },
+  { id: 'contact', label: 'contact' },
+]
+
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const reach = (x: number, y: number) => Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.06
+
+type LayerProps = {
+  layer: Layer
+  onItem: (it: NavItem, el: HTMLElement) => void
+  go: (page: PageId, el: HTMLElement) => void
+  onRevealed: (key: number) => void
+  onClosed: () => void
+}
+
+function LayerView({ layer, onItem, go, onRevealed, onClosed }: LayerProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [initClip] = useState(() => (reduce() ? undefined : `circle(0px at ${layer.x}px ${layer.y}px)`))
+
+  /* reveal: a circle of this page grows out of the button you pressed */
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (reduce()) { el.style.clipPath = 'none'; onRevealed(layer.key); return }
+    const a = el.animate(
+      [{ clipPath: `circle(0px at ${layer.x}px ${layer.y}px)` }, { clipPath: `circle(${reach(layer.x, layer.y)}px at ${layer.x}px ${layer.y}px)` }],
+      { duration: 1000, easing: 'cubic-bezier(.75,0,.2,1)', fill: 'forwards' },
+    )
+    a.finished.then(() => { el.style.clipPath = 'none'; a.cancel(); onRevealed(layer.key) }).catch(() => {})
+    return () => a.cancel()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* close: the circle shrinks back into "my studio" */
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !layer.closing) return
+    if (reduce()) { onClosed(); return }
+    const a = el.animate(
+      [{ clipPath: `circle(${reach(layer.x, layer.y)}px at ${layer.x}px ${layer.y}px)` }, { clipPath: `circle(0px at ${layer.x}px ${layer.y}px)` }],
+      { duration: 800, easing: 'cubic-bezier(.7,0,.25,1)', fill: 'forwards' },
+    )
+    a.finished.then(() => onClosed()).catch(() => {})
+    return () => a.cancel()
+  }, [layer.closing]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <div className="pg" ref={ref} style={{ clipPath: initClip }}>
+      <div className="pg-fx" aria-hidden><i /><i /><i /></div>
+      <div className="pg-scroll">
+        {layer.id === 'academics' ? <Academics go={go} /> : <Achievements />}
+      </div>
+      <div className="navrow pg-nav">
+        {NAV.map((it, i) => (
+          <button
+            key={it.id}
+            className={'tag pg-tag' + (it.page === layer.id ? ' on' : '')}
+            style={{ animationDelay: 0.45 + i * 0.07 + 's' }}
+            onClick={(e) => onItem(it, e.currentTarget)}
+          >
+            {it.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function Pages() {
+  const [layers, setLayers] = useState<Layer[]>([])
+  const ref = useRef(layers)
+  ref.current = layers
+  const lock = useRef(false)
+  const keyN = useRef(0)
+
+  const open = useCallback((id: PageId, x: number, y: number) => {
+    if (lock.current) return
+    const top = ref.current[ref.current.length - 1]
+    if (top && top.id === id) return
+    lock.current = true
+    setLayers((l) => [...l, { id, key: ++keyN.current, x, y }])
+  }, [])
+
+  const revealed = useCallback((key: number) => {
+    setLayers((l) => l.filter((L) => L.key >= key))
+    lock.current = false
+  }, [])
+
+  const close = useCallback((x: number, y: number) => {
+    if (lock.current || !ref.current.length) return
+    lock.current = true
+    setLayers((l) => l.map((L, i) => (i === l.length - 1 ? { ...L, closing: true, x, y } : L)))
+  }, [])
+
+  const closed = useCallback(() => {
+    setLayers([])
+    lock.current = false
+  }, [])
+
+  const center = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect()
+    return [r.left + r.width / 2, r.top + r.height / 2] as const
+  }
+  const onItem = useCallback((it: NavItem, el: HTMLElement) => {
+    const [x, y] = center(el)
+    if (it.id === 'studio') close(x, y)
+    else if (it.page) open(it.page, x, y)
+  }, [open, close])
+  const go = useCallback((page: PageId, el: HTMLElement) => { const [x, y] = center(el); open(page, x, y) }, [open])
+
+  /* hero nav buttons announce themselves with this event */
+  useEffect(() => {
+    const h = (e: Event) => {
+      const d = (e as CustomEvent).detail
+      open(d.page, d.x, d.y)
+    }
+    window.addEventListener('hal:nav', h)
+    return () => window.removeEventListener('hal:nav', h)
+  }, [open])
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || !ref.current.length || document.querySelector('.lb')) return
+      const first = document.querySelector('.pg-nav .tag') as HTMLElement | null
+      const [x, y] = first ? center(first) : [60, 30]
+      close(x, y)
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [close])
+
+  /* tells the hero engine to stop listening to wheel / keys / touch */
+  useEffect(() => {
+    document.body.classList.toggle('page-open', layers.length > 0)
+    return () => document.body.classList.remove('page-open')
+  }, [layers.length])
+
+  return (
+    <>
+      {layers.map((L) => (
+        <LayerView key={L.key} layer={L} onItem={onItem} go={go} onRevealed={revealed} onClosed={closed} />
+      ))}
+    </>
+  )
+}

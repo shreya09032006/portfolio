@@ -37,7 +37,7 @@ const wm=$('#wm'), cut=$('#cut'), lapw=$('#lapw'), lap=$('#lap'), badge=$('#badg
 const screen=$('#screen'), flash=$('#flash'), screenHit=$('#screenHit');
 const mwm=$('#mwm'), mscript=$('#mscript'), mbadge=$('#mbadge');
 const ticket=$('#ticket'), desc=$('#desc'), prevBtn=$('#prev'), nextBtn=$('#next');
-const tags=[$('#t1'),$('#t4'),$('#t3'),$('#t5'),$('#t6')], hint=$('#hint');
+const tags=[$('#t1'),$('#t4'),$('#t3'),$('#t7'),$('#t5'),$('#t6')], hint=$('#hint');
 const vids=$$('.screen video'); vids.forEach(v=>{v.muted=true;});
 
 /* badge image + head-and-shoulders photo from the cutout */
@@ -245,6 +245,7 @@ async function swapTo(k){
 }
 let holds=[];
 function pinHero(){
+  /* guarantee the hero photo + ID card are visible no matter what happened mid-flight */
   plate.style.visibility='visible';
   cut.getAnimations().forEach(x=>x.cancel()); cut.style.opacity='1'; cut.style.transform='';
   [wm,script,mwm,mscript,mbadge,badge,mbInner].forEach(e=>{ if(e) e.classList.remove('pre'); });
@@ -295,6 +296,7 @@ function heroIn(){
   const a1=anim(h.wm,[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],o);
   const a2=anim(h.script,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],Object.assign({},o,{fill:'both',delay:250,easing:'cubic-bezier(.5,0,.3,1)'}));
   const b=anim(h.badge,[{opacity:0,transform:'translateY(-110%) rotate(6deg)'},{opacity:1,transform:'translateY(0) rotate(-2deg)',offset:.7},{opacity:1,transform:'rotate(0)'}],{duration:1100,fill:'forwards'});
+  /* make the final state permanent BEFORE the animation is cancelled, so nothing blinks out */
   [[a1,h.wm],[a2,h.script],[b,h.badge]].forEach(([x,e])=>x.finished.then(()=>{ e.classList.remove('pre'); e.style.opacity='1'; }).catch(()=>{}));
   b.finished.then(()=>{ b.cancel(); startSway(); }).catch(()=>{});
 }
@@ -303,7 +305,9 @@ function heroIn(){
 const next=()=>{ if(busy) return; if(mode==='hero') toCase(); else swapTo((cur+1)%CASES.length); };
 const prev=()=>{ if(busy) return; if(mode==='case'){ if(cur===0) toHero(); else swapTo(cur-1); } };
 let lastW=0;
+const paused=()=>document.body.classList.contains('page-open');
 L(window).addEventListener('wheel',e=>{
+  if(paused()) return;
   e.preventDefault();
   const t=performance.now();
   if(busy||Math.abs(e.deltaY)<18||t-lastW<900) return;
@@ -311,13 +315,15 @@ L(window).addEventListener('wheel',e=>{
 },{passive:false});
 let tx=0,ty=0;
 L(window).addEventListener('touchstart',e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
-L(window).addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+L(window).addEventListener('touchmove',e=>{ if(!paused()) e.preventDefault(); },{passive:false});
 L(window).addEventListener('touchend',e=>{
+  if(paused()) return;
   const t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
   if(Math.abs(dy)>=40&&Math.abs(dy)>=Math.abs(dx)){ dy<0?next():prev(); }
   else if(Math.abs(dx)>=40&&mode==='case'){ dx<0?next():prev(); }
 },{passive:true});
 L(window).addEventListener('keydown',e=>{
+  if(paused()) return;
   const k=e.key;
   if(k==='ArrowDown'||k==='PageDown'||k===' '){ e.preventDefault(); next(); }
   else if(k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); prev(); }
@@ -326,7 +332,11 @@ L(window).addEventListener('keydown',e=>{
 });
 L($('#t1')).addEventListener('click',()=>{ if(mode==='case') toHero(); });
 L($('#logo')).addEventListener('click',()=>{ toHero(); });
-L($('#t3')).addEventListener('click',e=>e.preventDefault());
+[['#t3','academics'],['#t7','achievements']].forEach(([s,p])=>L($(s)).addEventListener('click',e=>{
+  e.preventDefault();
+  const r=e.currentTarget.getBoundingClientRect();
+  window.dispatchEvent(new CustomEvent('hal:nav',{detail:{page:p,x:r.left+r.width/2,y:r.top+r.height/2}}));
+}));
 L($('#t4')).addEventListener('click',e=>e.preventDefault());
 L($('#t5')).addEventListener('click',e=>e.preventDefault());
 L($('#t6')).addEventListener('click',e=>e.preventDefault());

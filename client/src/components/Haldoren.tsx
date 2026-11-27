@@ -114,6 +114,7 @@ export default function Haldoren() {
           <button className="tag t1 pre" id="t1">my studio</button>
           <a className="tag t4 pre" id="t4" href="#discuss">discuss a project</a>
           <a className="tag t3 pre" id="t3" href="#academics">academics</a>
+          <a className="tag t7 pre" id="t7" href="#achievements">achievements</a>
           <a className="tag t5 pre" id="t5" href="#experience">experience</a>
           <a className="tag t6 pre" id="t6" href="#contact">contact</a>
         </div>

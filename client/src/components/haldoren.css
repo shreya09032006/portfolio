@@ -151,7 +151,7 @@ body.is-case .nav-case.dim{opacity:.45}
   .t2{left:104px;right:auto;top:12px}
   .t3{left:12px;right:auto;top:calc(12px + 44*var(--n))}
   .t4{left:104px;right:auto;top:calc(12px + 44*var(--n))}
-  body.is-case .t3,body.is-case .t5,body.is-case .t6{visibility:hidden}
+  body.is-case .t3,body.is-case .t7,body.is-case .t5,body.is-case .t6{visibility:hidden}
   .logo{display:none}
   .m-wm{position:absolute;left:3vw;width:94vw;top:calc(12px + 96*var(--n));height:auto;overflow:visible;z-index:-1}
   .m-wm text{font-family:'Inter Tight',system-ui,Arial,sans-serif;font-weight:900;font-size:205px;letter-spacing:-6px}
