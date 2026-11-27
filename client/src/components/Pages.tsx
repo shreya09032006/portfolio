@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Academics from './Academics'
 import Achievements from './Achievements'
+import Discuss from './Discuss'
 import './pages.css'
 
-export type PageId = 'academics' | 'achievements'
+export type PageId = 'academics' | 'achievements' | 'discuss'
 type Layer = { id: PageId; key: number; x: number; y: number; closing?: boolean }
 type NavItem = { id: string; label: string; page?: PageId }
 
 const NAV: NavItem[] = [
   { id: 'studio', label: 'my studio' },
-  { id: 'discuss', label: 'discuss a project' },
+  { id: 'discuss', label: 'discuss a project', page: 'discuss' },
   { id: 'academics', label: 'academics', page: 'academics' },
   { id: 'achievements', label: 'achievements', page: 'achievements' },
   { id: 'experience', label: 'experience' },
@@ -61,7 +62,7 @@ function LayerView({ layer, onItem, go, onRevealed, onClosed }: LayerProps) {
     <div className="pg" ref={ref} style={{ clipPath: initClip }}>
       <div className="pg-fx" aria-hidden><i /><i /><i /></div>
       <div className="pg-scroll">
-        {layer.id === 'academics' ? <Academics go={go} /> : <Achievements />}
+        {layer.id === 'academics' ? <Academics go={go} /> : layer.id === 'discuss' ? <Discuss /> : <Achievements />}
       </div>
       {layer.id === 'academics' && (
         <button className="pg-hint" onClick={(e) => go('achievements', e.currentTarget)}>
@@ -164,7 +165,7 @@ export default function Pages() {
     })
     const step = (dir: 1 | -1) => {
       const L = ref.current[ref.current.length - 1]
-      if (!L || lock.current || L.closing) return
+      if (!L || lock.current || L.closing || L.id === 'discuss') return
       const now = performance.now()
       if (now - navT.current < 1300) return
       const i = ORDER.indexOf(L.id)
