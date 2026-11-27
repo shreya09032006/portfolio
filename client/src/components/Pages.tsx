@@ -63,6 +63,11 @@ function LayerView({ layer, onItem, go, onRevealed, onClosed }: LayerProps) {
       <div className="pg-scroll">
         {layer.id === 'academics' ? <Academics go={go} /> : <Achievements />}
       </div>
+      {layer.id === 'academics' && (
+        <button className="pg-hint" onClick={(e) => go('achievements', e.currentTarget)}>
+          scroll down · achievements <i>↓</i>
+        </button>
+      )}
       <div className="navrow pg-nav">
         {NAV.map((it, i) => (
           <button
@@ -85,12 +90,14 @@ export default function Pages() {
   ref.current = layers
   const lock = useRef(false)
   const keyN = useRef(0)
+  const navT = useRef(0)
 
   const open = useCallback((id: PageId, x: number, y: number) => {
     if (lock.current) return
     const top = ref.current[ref.current.length - 1]
     if (top && top.id === id) return
     lock.current = true
+    navT.current = performance.now()
     setLayers((l) => [...l, { id, key: ++keyN.current, x, y }])
   }, [])
 
@@ -102,6 +109,7 @@ export default function Pages() {
   const close = useCallback((x: number, y: number) => {
     if (lock.current || !ref.current.length) return
     lock.current = true
+    navT.current = performance.now()
     setLayers((l) => l.map((L, i) => (i === l.length - 1 ? { ...L, closing: true, x, y } : L)))
   }, [])
 
@@ -141,6 +149,80 @@ export default function Pages() {
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [close])
+
+  /* scroll / swipe / arrow keys move through the pages: studio > ... > academics > achievements */
+  useEffect(() => {
+    const ORDER: PageId[] = ['academics', 'achievements']
+    let lastScroll = 0
+    const scroller = () => {
+      const all = document.querySelectorAll('.pg-scroll')
+      return (all[all.length - 1] as HTMLElement) || null
+    }
+    const edges = (s: HTMLElement) => ({
+      top: s.scrollTop <= 1,
+      bottom: s.scrollTop + s.clientHeight >= s.scrollHeight - 2,
+    })
+    const step = (dir: 1 | -1) => {
+      const L = ref.current[ref.current.length - 1]
+      if (!L || lock.current || L.closing) return
+      const now = performance.now()
+      if (now - navT.current < 1300) return
+      const i = ORDER.indexOf(L.id)
+      const W = innerWidth, H = innerHeight
+      if (dir > 0) {
+        if (i < ORDER.length - 1) open(ORDER[i + 1], W / 2, H)
+      } else {
+        if (i > 0) open(ORDER[i - 1], W / 2, 0)
+        else close(W / 2, 0)
+      }
+    }
+    const onScroll = () => { lastScroll = performance.now() }
+    const wheel = (e: WheelEvent) => {
+      if (!ref.current.length || document.querySelector('.lb')) return
+      const s = scroller()
+      if (!s || Math.abs(e.deltaY) < 14) return
+      if (performance.now() - lastScroll < 260) return
+      const ed = edges(s)
+      if (e.deltaY > 0 && ed.bottom) step(1)
+      else if (e.deltaY < 0 && ed.top) step(-1)
+    }
+    let ty = 0
+    const ts = (e: TouchEvent) => { ty = e.touches[0].clientY }
+    const te = (e: TouchEvent) => {
+      if (!ref.current.length || document.querySelector('.lb')) return
+      const s = scroller()
+      if (!s) return
+      const dy = e.changedTouches[0].clientY - ty
+      if (Math.abs(dy) < 70) return
+      const ed = edges(s)
+      if (dy < 0 && ed.bottom) step(1)
+      else if (dy > 0 && ed.top) step(-1)
+    }
+    const key = (e: KeyboardEvent) => {
+      if (!ref.current.length || document.querySelector('.lb')) return
+      const s = scroller()
+      if (!s) return
+      const down = e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '
+      const up = e.key === 'ArrowUp' || e.key === 'PageUp'
+      if (!down && !up) return
+      e.preventDefault()
+      const ed = edges(s)
+      if (down) { if (ed.bottom) step(1); else s.scrollBy({ top: e.key === 'ArrowDown' ? 140 : s.clientHeight * 0.85, behavior: 'smooth' }) }
+      else { if (ed.top) step(-1); else s.scrollBy({ top: e.key === 'ArrowUp' ? -140 : -s.clientHeight * 0.85, behavior: 'smooth' }) }
+    }
+    window.addEventListener('wheel', wheel, { passive: true })
+    window.addEventListener('touchstart', ts, { passive: true })
+    window.addEventListener('touchend', te, { passive: true })
+    window.addEventListener('keydown', key)
+    document.addEventListener('scroll', onScroll, true)
+    return () => {
+      window.removeEventListener('wheel', wheel)
+      window.removeEventListener('touchstart', ts)
+      window.removeEventListener('touchend', te)
+      window.removeEventListener('keydown', key)
+      document.removeEventListener('scroll', onScroll, true)
+    }
+  }, [open, close])
 
   /* tells the hero engine to stop listening to wheel / keys / touch */
   useEffect(() => {

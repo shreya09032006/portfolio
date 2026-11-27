@@ -19,6 +19,14 @@
 .pg-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;z-index:1;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 .pg-nav{z-index:5;transition:opacity .3s}
 .pg:has(.lb) .pg-nav{opacity:0;pointer-events:none}
+.pg-hint{position:absolute;z-index:6;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
+  font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;padding:11px 20px;border-radius:30px;background:rgba(8,38,26,.92);
+  box-shadow:0 4px 18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.2);animation:hintIn .8s 1.5s cubic-bezier(.2,.8,.2,1) backwards;transition:background .25s,color .25s}
+.pg-hint:hover{background:#fff;color:#0d0f0e}
+.pg-hint i{font-style:normal;display:inline-block;animation:hintBob 1.4s ease-in-out infinite}
+@keyframes hintIn{from{opacity:0;transform:translate(-50%,24px)}}
+@keyframes hintBob{50%{transform:translateY(4px)}}
+.pg:has(.lb) .pg-hint{opacity:0;pointer-events:none}
 .pg-tag{animation:pgDrop .7s cubic-bezier(.3,1.5,.5,1) backwards}
 .pg-tag.on{background:var(--pg-mint)}
 .pg-tag.on::before{content:'';width:.42em;height:.42em;border-radius:50%;background:#14543b;margin-right:.55em}
@@ -35,7 +43,7 @@
 .pg-script{font-family:'Caveat Brush','Segoe Script',cursive;font-size:clamp(26px,2.7vw,40px);color:var(--pg-gold);transform:rotate(-4deg);transform-origin:0 50%;margin:-4px 0 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 
 /* ---------------- Academics ---------------- */
-.ac{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(360px,.86fr) minmax(0,1.5fr);gap:clamp(24px,3.2vw,56px);padding:clamp(96px,11vh,120px) clamp(20px,2.6vw,40px) 28px;align-items:stretch;grid-template-rows:auto 1fr}
+.ac{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(360px,.86fr) minmax(0,1.5fr);gap:clamp(24px,3.2vw,56px);padding:clamp(96px,11vh,120px) clamp(20px,2.6vw,40px) 74px;align-items:stretch;grid-template-rows:auto 1fr}
 .ac-left{position:relative;z-index:2}
 .ac-stats{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:clamp(18px,3vh,34px)}
 .stat{position:relative;text-align:left;border-radius:20px;padding:14px 18px 15px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:2px;color:#fff}

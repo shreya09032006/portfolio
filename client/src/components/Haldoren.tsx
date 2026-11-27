@@ -119,7 +119,7 @@ export default function Haldoren() {
           <a className="tag t6 pre" id="t6" href="#contact">contact</a>
         </div>
 
-        <button className="logo" id="logo">HALDOREN</button>
+        <button className="logo" id="logo">SHREYA MHATRE</button>
 
         <div className="hint pre" id="hint">
           <span className="line" />

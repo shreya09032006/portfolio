@@ -56,6 +56,8 @@ mbInner.querySelector('img').removeAttribute('id'); mbInner.querySelector('img')
 mbadge.appendChild(mbInner);
 
 let W,H,isMobile,n,mode='hero',cur=0,busy=true,diving=false,bobAnim=null,swayAnim=null;
+const hintTxt=hint.querySelector('span:last-child');
+function syncHint(){ const last=mode==='case'&&cur===CASES.length-1; document.body.classList.toggle('is-last',last); if(hintTxt) hintTxt.textContent=mode==='case'?'scroll down · academics':'scroll into the work'; }
 
 /* ================= pose ================= */
 function pose(m){
@@ -225,7 +227,7 @@ async function arriveCase(){
   caseIn(0,true);
   ensure(1);
   await wait(D(700));
-  frame.classList.remove('glide'); diving=false; busy=false; document.body.classList.remove('busy');
+  frame.classList.remove('glide'); diving=false; busy=false; document.body.classList.remove('busy'); syncHint();
 }
 async function swapTo(k){
   if(busy) return; busy=true;
@@ -241,7 +243,7 @@ async function swapTo(k){
   nv.animate([{opacity:0,transform:'scale(1.04)'},{opacity:1,transform:'scale(1)'}],{duration:D(500),fill:'forwards',easing:EASE});
   vids.forEach((v,j)=>{ if(j!==k){ v.getAnimations().forEach(a=>a.cancel()); v.style.opacity=0; v.style.transform=''; } });
   playOnly(k); caseIn(k,false); ensure((k+1)%CASES.length);
-  await wait(D(520)); busy=false;
+  await wait(D(520)); busy=false; syncHint();
 }
 let holds=[];
 function pinHero(){
@@ -286,7 +288,7 @@ async function toHero(){
   } finally {
     plate.getAnimations().forEach(a=>a.cancel());
     caseplate.getAnimations().forEach(a=>a.cancel()); caseplate.style.opacity=0;
-    pinHero();
+    pinHero(); syncHint();
     if(!swayAnim) startSway();
     frame.classList.remove('glide'); diving=false; busy=false; document.body.classList.remove('busy');
   }
@@ -302,7 +304,9 @@ function heroIn(){
 }
 
 /* ================= input ================= */
-const next=()=>{ if(busy) return; if(mode==='hero') toCase(); else swapTo((cur+1)%CASES.length); };
+const goNextPage=()=>window.dispatchEvent(new CustomEvent('hal:nav',{detail:{page:'academics',x:innerWidth/2,y:innerHeight}}));
+const next=()=>{ if(busy) return; if(mode==='hero') toCase(); else if(cur===CASES.length-1) goNextPage(); else swapTo(cur+1); };
+L(hint).addEventListener('click',()=>{ if(mode==='case'&&!busy) goNextPage(); });
 const prev=()=>{ if(busy) return; if(mode==='case'){ if(cur===0) toHero(); else swapTo(cur-1); } };
 let lastW=0;
 const paused=()=>document.body.classList.contains('page-open');
@@ -358,7 +362,7 @@ boot();
 window.__hal={toCase,toHero,swapTo,get mode(){return mode},get busy(){return busy}};
 
   return ()=>{
-    dead=true;
+    dead=true; document.body.classList.remove('is-last');
     cleanups.forEach(f=>f());
     stopBob(); stopSway();
     host.getAnimations({subtree:true}).forEach(a=>a.cancel());
