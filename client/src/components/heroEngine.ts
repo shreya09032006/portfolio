@@ -347,12 +347,11 @@ L(window).addEventListener('keydown',e=>{
 });
 L($('#t1')).addEventListener('click',()=>{ if(mode==='case') toHero(); });
 L($('#logo')).addEventListener('click',()=>{ toHero(); });
-[['#t3','academics'],['#t7','achievements'],['#t4','discuss'],['#t5','experience']].forEach(([s,p])=>L($(s)).addEventListener('click',e=>{
+[['#t3','academics'],['#t7','achievements'],['#t4','discuss'],['#t5','experience'],['#t6','contact']].forEach(([s,p])=>L($(s)).addEventListener('click',e=>{
   e.preventDefault();
   const r=e.currentTarget.getBoundingClientRect();
   window.dispatchEvent(new CustomEvent('hal:nav',{detail:{page:p,x:r.left+r.width/2,y:r.top+r.height/2}}));
 }));
-L($('#t6')).addEventListener('click',e=>e.preventDefault());
 L(prevBtn).addEventListener('click',prev);
 L(nextBtn).addEventListener('click',()=>{ if(!busy&&mode==='case') swapTo((cur+1)%CASES.length); });
 let dragX=0,dragged=false;

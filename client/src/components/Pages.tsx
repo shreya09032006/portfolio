@@ -3,9 +3,10 @@ import Academics from './Academics'
 import Achievements from './Achievements'
 import Discuss from './Discuss'
 import Experience from './Experience'
+import Contact from './Contact'
 import './pages.css'
 
-export type PageId = 'academics' | 'achievements' | 'discuss' | 'experience'
+export type PageId = 'academics' | 'achievements' | 'discuss' | 'experience' | 'contact'
 type Layer = { id: PageId; key: number; x: number; y: number; closing?: boolean }
 type NavItem = { id: string; label: string; page?: PageId }
 
@@ -15,7 +16,7 @@ const NAV: NavItem[] = [
   { id: 'academics', label: 'academics', page: 'academics' },
   { id: 'achievements', label: 'achievements', page: 'achievements' },
   { id: 'experience', label: 'experience', page: 'experience' },
-  { id: 'contact', label: 'contact' },
+  { id: 'contact', label: 'contact', page: 'contact' },
 ]
 
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -63,7 +64,7 @@ function LayerView({ layer, onItem, go, onRevealed, onClosed }: LayerProps) {
     <div className="pg" ref={ref} style={{ clipPath: initClip }}>
       <div className="pg-fx" aria-hidden><i /><i /><i /></div>
       <div className="pg-scroll">
-        {layer.id === 'academics' ? <Academics go={go} /> : layer.id === 'discuss' ? <Discuss /> : layer.id === 'experience' ? <Experience /> : <Achievements />}
+        {layer.id === 'academics' ? <Academics go={go} /> : layer.id === 'discuss' ? <Discuss /> : layer.id === 'experience' ? <Experience /> : layer.id === 'contact' ? <Contact /> : <Achievements />}
       </div>
       {layer.id === 'academics' && (
         <button className="pg-hint" onClick={(e) => go('achievements', e.currentTarget)}>
@@ -73,6 +74,11 @@ function LayerView({ layer, onItem, go, onRevealed, onClosed }: LayerProps) {
       {layer.id === 'achievements' && (
         <button className="pg-hint" onClick={(e) => go('experience', e.currentTarget)}>
           scroll down · experience <i>↓</i>
+        </button>
+      )}
+      {layer.id === 'experience' && (
+        <button className="pg-hint" onClick={(e) => go('contact', e.currentTarget)}>
+          scroll down · contact <i>↓</i>
         </button>
       )}
       <div className="navrow pg-nav">
@@ -159,7 +165,7 @@ export default function Pages() {
 
   /* scroll / swipe / arrow keys move through the pages: studio > ... > academics > achievements */
   useEffect(() => {
-    const ORDER: PageId[] = ['academics', 'achievements', 'experience']
+    const ORDER: PageId[] = ['academics', 'achievements', 'experience', 'contact']
     let lastScroll = 0
     const scroller = () => {
       const all = document.querySelectorAll('.pg-scroll')
