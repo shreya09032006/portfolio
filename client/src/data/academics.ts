@@ -42,3 +42,14 @@ export const CERTS: Cert[] = [
   { src: '/achievements/cert1.webp', year: '2024–25', level: 'First Year',  rank: '2', dept: 'Computer Engineering', hod: 'Dr. Arun Pillai',        hodRole: 'HOD, Applied Science, Mathematics & Humanities' },
   { src: '/achievements/cert2.webp', year: '2025–26', level: 'Second Year', rank: '2', dept: 'Computer Engineering', hod: 'Dr. Sharvari Govilkar', hodRole: 'HOD, Computer Engineering' },
 ]
+
+/* Hackathon — HackCelestial 3.0 (Tech Alegria 2026, Pillai University) */
+export const HACK = {
+  src: '/achievements/hackcelestial.webp',
+  title: 'HackCelestial 3.0',
+  badge: 'Top team',
+  line: 'Selected as one of the top teams',
+  sub: 'Tech Alegria 2026 · Pillai University · 26–27 Sep',
+  video: 'https://lnkd.in/p/dGF3emdQ',
+  repo: 'https://lnkd.in/dFY47JH4',
+}
