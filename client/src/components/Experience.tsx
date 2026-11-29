@@ -25,19 +25,6 @@ export default function Experience() {
         <p className="pg-kicker pg-in" style={{ '--d': 0 } as CSSProperties}>Internships · 2026</p>
         <h1 className="pg-title pg-in" style={{ '--d': 1 } as CSSProperties}>EXPERIENCE</h1>
         <p className="pg-script pg-in" style={{ '--d': 3 } as CSSProperties}>learning on the job</p>
-        <div className="xp-stats">
-          {[
-            ['2', 'Internships'],
-            ['38', 'Days at RCF'],
-            ['5/5', 'Very Good ratings'],
-            ['ML', 'CodeAlpha program'],
-          ].map(([b, s], i) => (
-            <div className="xp-stat pg-in" style={{ '--d': 4 + i } as CSSProperties} key={s}>
-              <b>{b}</b>
-              <span>{s}</span>
-            </div>
-          ))}
-        </div>
       </div>
 
       <ol className="xp-rail">
