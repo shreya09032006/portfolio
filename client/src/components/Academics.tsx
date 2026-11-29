@@ -33,26 +33,35 @@ function useCount(to: number, dur = 1500, delay = 700, dec = 2) {
   return v.toFixed(dec)
 }
 
-/* SGPI line across all 8 semesters; the ones not written yet sit hollow on the baseline */
+/* school marks (as % / 10) then SGPI across all 8 semesters; the ones not written yet sit hollow on the baseline */
+const SCHOOL = [
+  { lab: 'X', v: 8.98, txt: '89.80%' },
+  { lab: 'XII', v: 8.983, txt: '89.83%' },
+]
 function Spark() {
   const small = useSmall()
-  const W = small ? 520 : 1200, H = small ? 230 : 160, px = small ? 30 : 46, py = 40
-  const min = 9.2, max = 10.1
-  const X = (i: number) => px + (i * (W - px * 2)) / (TOTAL_SEMS - 1)
+  const W = small ? 560 : 1200, H = small ? 230 : 160, px = small ? 30 : 46, py = 40
+  const min = 8.8, max = 10.1
+  const NS = SCHOOL.length, N = NS + TOTAL_SEMS
+  const X = (i: number) => px + (i * (W - px * 2)) / (N - 1)
   const Y = (v: number) => H - py - ((v - min) / (max - min)) * (H - py * 2)
-  const pts = SEMS.map((s, i) => [X(i), Y(s.sgpi)] as const)
+  const items = [
+    ...SCHOOL.map((p) => ({ lab: p.lab, v: p.v, txt: p.txt, school: true })),
+    ...SEMS.map((m, i) => ({ lab: ROMAN[i], v: m.sgpi, txt: m.sgpi.toFixed(2), school: false })),
+  ]
+  const pts = items.map((it, i) => [X(i), Y(it.v)] as const)
   const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ')
   const area = line + ` L${pts[pts.length - 1][0]} ${H - py + 14} L${pts[0][0]} ${H - py + 14} Z`
   const last = pts[pts.length - 1]
   return (
-    <svg className="spark" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="SGPI by semester">
+    <svg className="spark" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Class X, Class XII and SGPI by semester">
       <defs>
         <linearGradient id="spfill" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#f1c453" stopOpacity=".38" />
           <stop offset="1" stopColor="#f1c453" stopOpacity="0" />
         </linearGradient>
       </defs>
-      {[9.5, 10].map((g) => (
+      {[9, 9.5, 10].map((g) => (
         <g key={g}>
           <line x1={px - 12} x2={W - 4} y1={Y(g)} y2={Y(g)} className="sp-grid" />
           <text x={W - 2} y={Y(g) - 6} textAnchor="end" className="sp-axis">{g.toFixed(1)}</text>
@@ -60,20 +69,20 @@ function Spark() {
       ))}
       <path d={area} fill="url(#spfill)" className="sp-area" />
       <path d={line} pathLength={1} className="sp-line" />
-      <line x1={last[0]} y1={H - py + 14} x2={X(TOTAL_SEMS - 1)} y2={H - py + 14} className="sp-ghostline" />
-      {Array.from({ length: TOTAL_SEMS }).map((_, i) => {
-        const s = SEMS[i]
+      <line x1={last[0]} y1={H - py + 14} x2={X(N - 1)} y2={H - py + 14} className="sp-ghostline" />
+      {Array.from({ length: N }).map((_, i) => {
+        const it = items[i]
         return (
           <g key={i} className="sp-pt" style={{ '--d': i } as CSSProperties}>
-            {s ? (
+            {it ? (
               <>
-                <circle cx={X(i)} cy={Y(s.sgpi)} r="6.5" className="sp-dot" />
-                <text x={X(i)} y={Y(s.sgpi) - 15} textAnchor="middle" className="sp-val">{s.sgpi.toFixed(2)}</text>
+                <circle cx={X(i)} cy={Y(it.v)} r="6.5" className={'sp-dot' + (it.school ? ' sp-school' : '')} />
+                <text x={X(i)} y={Y(it.v) - 15} textAnchor="middle" className={'sp-val' + (it.school ? ' sp-schoolval' : '')}>{it.txt}</text>
               </>
             ) : (
               <circle cx={X(i)} cy={H - py + 14} r="5.5" className="sp-hollow" />
             )}
-            <text x={X(i)} y={H - 4} textAnchor="middle" className="sp-lab">{ROMAN[i]}</text>
+            <text x={X(i)} y={H - 4} textAnchor="middle" className="sp-lab">{it ? it.lab : ROMAN[i - NS]}</text>
           </g>
         )
       })}
@@ -191,7 +200,7 @@ export default function Academics({ go }: Props) {
       </div>
 
       <div className="ac-spark pg-in" style={{ '--d': 8 } as CSSProperties}>
-          <div className="ac-spark-h"><span>SGPI trend</span><span>{SEMS.length} of {TOTAL_SEMS} semesters</span></div>
+          <div className="ac-spark-h"><span>Academic trend<em className="ac-note"> · Class X &amp; XII shown as % ÷ 10</em></span><span>{SEMS.length} of {TOTAL_SEMS} semesters</span></div>
           <Spark />
         </div>
 

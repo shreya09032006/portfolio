@@ -2,9 +2,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import Academics from './Academics'
 import Achievements from './Achievements'
 import Discuss from './Discuss'
+import Experience from './Experience'
 import './pages.css'
 
-export type PageId = 'academics' | 'achievements' | 'discuss'
+export type PageId = 'academics' | 'achievements' | 'discuss' | 'experience'
 type Layer = { id: PageId; key: number; x: number; y: number; closing?: boolean }
 type NavItem = { id: string; label: string; page?: PageId }
 
@@ -13,7 +14,7 @@ const NAV: NavItem[] = [
   { id: 'discuss', label: 'discuss a project', page: 'discuss' },
   { id: 'academics', label: 'academics', page: 'academics' },
   { id: 'achievements', label: 'achievements', page: 'achievements' },
-  { id: 'experience', label: 'experience' },
+  { id: 'experience', label: 'experience', page: 'experience' },
   { id: 'contact', label: 'contact' },
 ]
 
@@ -62,11 +63,16 @@ function LayerView({ layer, onItem, go, onRevealed, onClosed }: LayerProps) {
     <div className="pg" ref={ref} style={{ clipPath: initClip }}>
       <div className="pg-fx" aria-hidden><i /><i /><i /></div>
       <div className="pg-scroll">
-        {layer.id === 'academics' ? <Academics go={go} /> : layer.id === 'discuss' ? <Discuss /> : <Achievements />}
+        {layer.id === 'academics' ? <Academics go={go} /> : layer.id === 'discuss' ? <Discuss /> : layer.id === 'experience' ? <Experience /> : <Achievements />}
       </div>
       {layer.id === 'academics' && (
         <button className="pg-hint" onClick={(e) => go('achievements', e.currentTarget)}>
           scroll down · achievements <i>↓</i>
+        </button>
+      )}
+      {layer.id === 'achievements' && (
+        <button className="pg-hint" onClick={(e) => go('experience', e.currentTarget)}>
+          scroll down · experience <i>↓</i>
         </button>
       )}
       <div className="navrow pg-nav">
@@ -153,7 +159,7 @@ export default function Pages() {
 
   /* scroll / swipe / arrow keys move through the pages: studio > ... > academics > achievements */
   useEffect(() => {
-    const ORDER: PageId[] = ['academics', 'achievements']
+    const ORDER: PageId[] = ['academics', 'achievements', 'experience']
     let lastScroll = 0
     const scroller = () => {
       const all = document.querySelectorAll('.pg-scroll')
