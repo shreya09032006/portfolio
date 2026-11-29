@@ -87,6 +87,8 @@ export default function Academics({ go }: Props) {
   const [view, setView] = useState<{ i: number; rect: DOMRect | null } | null>(null)
   const cg = useCount(CGPA, 1600, 800, 2)
   const done = useCount(SEMS.length, 900, 900, 0)
+  const x12 = useCount(89.83, 1500, 1100, 2)
+  const x10 = useCount(89.8, 1500, 1200, 2)
 
   const tilt = (e: RPointerEvent<HTMLButtonElement>) => {
     const el = e.currentTarget
@@ -130,6 +132,19 @@ export default function Academics({ go }: Props) {
             <span>Academic topper</span>
             <small>see achievements →</small>
           </button>
+        </div>
+
+        <div className="ac-school">
+          {[
+            { lab: 'Class XII', val: x12, pct: 89.83, d: 8 },
+            { lab: 'Class X', val: x10, pct: 89.8, d: 9 },
+          ].map((r) => (
+            <div className="school pg-in" style={{ '--d': r.d, '--p': r.pct + '%' } as CSSProperties} key={r.lab}>
+              <span>{r.lab}</span>
+              <b>{r.val}<i>%</i></b>
+              <em />
+            </div>
+          ))}
         </div>
 
       </div>

@@ -224,3 +224,13 @@
   .dp-view{flex:none}
   .dp-info{gap:10px}
 }
+
+/* ---------- school marks (10th / 12th) ---------- */
+.ac-school{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.school{position:relative;border-radius:20px;padding:13px 18px 16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:3px;color:#fff}
+.school span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.school b{font-family:'Anton','Impact',sans-serif;font-weight:400;font-size:clamp(30px,2.8vw,42px);line-height:1.05;letter-spacing:.01em}
+.school b i{font-style:normal;font-size:.55em;opacity:.6;margin-left:2px}
+.school em{display:block;height:5px;border-radius:5px;margin-top:6px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.school em::after{content:'';position:absolute;inset:0;width:var(--p);border-radius:5px;background:linear-gradient(90deg,var(--pg-mint),var(--pg-gold));transform-origin:left;animation:schoolBar 1.4s 1.2s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes schoolBar{from{transform:scaleX(0)}}
