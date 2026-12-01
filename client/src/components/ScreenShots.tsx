@@ -22,7 +22,7 @@ export default function ScreenShots() {
                 <ul className="sh-facts">{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>
                 <div className="sh-stack">{p.stack.map((t) => <span key={t}>{t}</span>)}</div>
                 <div className="sh-links">
-                  {p.links.map((l) => <span key={l.href} data-k={l.kind}>{l.label}</span>)}
+                  {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" data-k={l.kind} tabIndex={-1}>{l.label}</a>)}
                 </div>
               </div>
             </div>

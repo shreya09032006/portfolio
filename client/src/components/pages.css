@@ -393,3 +393,18 @@
 .shot .sh-links span[data-k=video]::before{content:'▶';background:#ff4d42;color:#fff}
 .shot .sh-links span[data-k=repo]::before{content:'</>';width:auto;padding:0 8px;border-radius:12px;font-size:12px}
 .shot .sh-links span[data-k=live]::before{content:'';background:#22c55e}
+
+/* laptop page: details live on the screen, hide the left column */
+.desc{display:none!important}
+.shot .sh-links a{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:700;padding:11px 20px;border-radius:30px;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s}
+.shot .sh-links a::before{content:'';width:20px;height:20px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;color:#0d0f0e}
+.shot .sh-links a::after{content:'↗';transition:transform .25s}
+.shot .sh-links a[data-k=video]::before{content:'▶';background:#ff4d42;color:#fff}
+.shot .sh-links a[data-k=video]::after{content:none}
+.shot .sh-links a[data-k=repo]::before{content:'</>';width:auto;padding:0 8px;border-radius:12px;font-size:12px}
+.shot .sh-links a[data-k=live]::before{content:'';background:#22c55e}
+.shot .sh-links a.hov{transform:translateY(-4px) scale(1.06);background:#fff;color:#0d0f0e;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.shot .sh-links a.hov::after{transform:translate(3px,-3px)}
+.shot .sh-links a[data-k=video].hov{background:#ff4d42;color:#fff}
+.shot .sh-links a[data-k=live].hov{background:#22c55e;color:#06210f}
+.shot .sh-links{gap:8px}.shot .sh-links a{font-size:15px;padding:9px 15px;gap:7px;white-space:nowrap}
