@@ -342,3 +342,23 @@
 .dp-links a:hover{background:#fff;color:#0d0f0e}
 .dp-view{align-items:flex-start}
 .dp-slide{align-items:start}
+
+/* interactive link buttons */
+.desc .lk a[data-k],.dp-links a[data-k]{display:inline-flex;align-items:center;gap:.55em;position:relative;overflow:hidden;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,color .25s}
+.desc .lk a[data-k]::before,.dp-links a[data-k]::before{content:'';flex:none;width:1.45em;height:1.45em;border-radius:50%;display:grid;place-items:center;font-size:.8em;line-height:1;transition:transform .3s}
+.desc .lk a[data-k]::after,.dp-links a[data-k]::after{content:'↗';display:inline-block;transition:transform .25s}
+.desc .lk a[data-k=video]::before,.dp-links a[data-k=video]::before{content:'▶';background:#ff4d42;color:#fff;padding-left:.12em}
+.desc .lk a[data-k=repo]::before,.dp-links a[data-k=repo]::before{content:'</>';background:#0d0f0e;color:#fff;font-weight:800;width:auto;padding:0 .45em;border-radius:1em;font-size:.7em;letter-spacing:0}
+.desc .lk a[data-k=live]::before,.dp-links a[data-k=live]::before{content:'';background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:lkPulse 1.8s infinite}
+.desc .lk a[data-k=video]::after,.dp-links a[data-k=video]::after{content:none}
+@keyframes lkPulse{70%{box-shadow:0 0 0 .6em rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.desc .lk a[data-k]:hover,.dp-links a[data-k]:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.desc .lk a[data-k]:hover::after,.dp-links a[data-k]:hover::after{transform:translate(3px,-3px)}
+.desc .lk a[data-k]:hover::before,.dp-links a[data-k]:hover::before{transform:scale(1.18) rotate(-8deg)}
+.desc .lk a[data-k=video]:hover,.dp-links a[data-k=video]:hover{background:#ff4d42;color:#fff}
+.desc .lk a[data-k=video]:hover::before,.dp-links a[data-k=video]:hover::before{background:#fff;color:#ff4d42}
+.desc .lk a[data-k=live]:hover,.dp-links a[data-k=live]:hover{background:#22c55e;color:#06210f}
+.desc .lk a[data-k]:active,.dp-links a[data-k]:active{transform:scale(.95);box-shadow:none}
+.desc .lk a[data-k]:focus-visible,.dp-links a[data-k]:focus-visible{outline:2px solid #f4d58d;outline-offset:3px}
+.dp-links a[data-k=repo]::before{background:#fff;color:#0d0f0e}
+.dp-links a[data-k=repo]:hover::before{background:#0d0f0e;color:#fff}

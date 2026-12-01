@@ -194,7 +194,7 @@ function fillCase(i){
   $('#dNum').textContent=String(i+1).padStart(2,'0')+' / '+String(CASES.length).padStart(2,'0');
   prevBtn.classList.toggle('dim',i===0);
   const lk=$('#dLinks'); lk.textContent='';
-  (c.links||[]).forEach(l=>{ const a=document.createElement('a'); a.href=l.href; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=l.label; lk.appendChild(a); });
+  (c.links||[]).forEach(l=>{ const a=document.createElement('a'); a.href=l.href; a.target='_blank'; a.rel='noopener noreferrer'; a.dataset.k=l.kind; const sp=document.createElement('span'); sp.textContent=l.label; a.appendChild(sp); lk.appendChild(a); });
 }
 function ensure(i){ const v=vids[i]; if(!v.getAttribute('src')){ v.src=CASES[i].v; } return v; }
 function playOnly(i){

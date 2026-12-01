@@ -1,6 +1,6 @@
 export const EMAIL = 'mhatreshreya111@gmail.com'
 
-export type Link = { label: string; href: string }
+export type Link = { label: string; href: string; kind: 'video' | 'repo' | 'live' }
 export type Project = {
   img: string
   title: string
@@ -24,9 +24,9 @@ export const PROJECTS: Project[] = [
     stack: ['React', 'Vite', 'Tailwind', 'Zustand', 'Node.js', 'Express', 'MongoDB', 'Gemini + Groq fallback', 'Google Classroom & Drive APIs', 'Razorpay'],
     facts: ['Past Paper Analyzer ranks likely questions by marks', 'Backup AI model takes over automatically', 'Big files are chunked and ranked by topic'],
     links: [
-      { label: '▶ Video', href: 'https://lnkd.in/p/dKKamrRB' },
-      { label: 'Frontend ↗', href: 'https://lnkd.in/dz3BKiCc' },
-      { label: 'Backend ↗', href: 'https://lnkd.in/d63EEYWJ' },
+      { label: 'Video', href: 'https://lnkd.in/p/dKKamrRB', kind: 'video' },
+      { label: 'Frontend', href: 'https://github.com/shreya09032006/AI-exam-notes-frontend1', kind: 'repo' },
+      { label: 'Backend', href: 'https://github.com/shreya09032006/AI-exam-notes-backend', kind: 'repo' },
     ],
   },
   {
@@ -39,9 +39,9 @@ export const PROJECTS: Project[] = [
     stack: ['Python', 'FastAPI', 'React + TypeScript', 'Logistic Regression', 'SVM', 'Random Forest', 'XGBoost', 'Supabase PostgreSQL', 'Render', 'Vercel'],
     facts: ['Four algorithms tuned with grid search and cross-validation per disease', 'Voice or text form filling', 'Educational use only, not medical advice'],
     links: [
-      { label: '▶ Video', href: 'https://lnkd.in/p/d-cyCzYN' },
-      { label: 'Live site ↗', href: 'https://lnkd.in/dTEvKxQt' },
-      { label: 'Code ↗', href: 'https://lnkd.in/df2ua6iF' },
+      { label: 'Video', href: 'https://lnkd.in/p/d-cyCzYN', kind: 'video' },
+      { label: 'Live site', href: 'https://lnkd.in/dTEvKxQt', kind: 'live' },
+      { label: 'Code', href: 'https://lnkd.in/df2ua6iF', kind: 'repo' },
     ],
   },
   {
@@ -54,8 +54,8 @@ export const PROJECTS: Project[] = [
     stack: ['Python', 'TensorFlow / Keras', 'PyTorch', 'Hugging Face TrOCR', 'Flask', 'OpenCV', 'React', 'Tailwind CSS'],
     facts: ['62-class EMNIST model says “case unclear” instead of guessing', 'History and insights dashboard for every scan', 'Predictions averaged over image variants for reliability'],
     links: [
-      { label: '▶ Video', href: 'https://lnkd.in/p/dpEjrcjy' },
-      { label: 'Code ↗', href: 'https://lnkd.in/dNBR6pcX' },
+      { label: 'Video', href: 'https://lnkd.in/p/dpEjrcjy', kind: 'video' },
+      { label: 'Code', href: 'https://lnkd.in/dNBR6pcX', kind: 'repo' },
     ],
   },
   {
@@ -68,8 +68,8 @@ export const PROJECTS: Project[] = [
     stack: ['Python', 'PyTorch', 'wav2vec2', 'ResNet18', 'scikit-learn', 'Flask', 'React', 'Tailwind CSS', 'three.js'],
     facts: ['Voice model went from 51% to 78% on unseen speakers', 'Data split by speaker so the score reflects real use', 'Trained on RAVDESS, TESS and FER2013'],
     links: [
-      { label: '▶ Video', href: 'https://lnkd.in/p/d-YxCrKn' },
-      { label: 'Code ↗', href: 'https://lnkd.in/d-h-Z3By' },
+      { label: 'Video', href: 'https://lnkd.in/p/d-YxCrKn', kind: 'video' },
+      { label: 'Code', href: 'https://lnkd.in/d-h-Z3By', kind: 'repo' },
     ],
   },
 ]

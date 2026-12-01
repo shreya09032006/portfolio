@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { EMAIL, PROJECTS } from '../data/projects'
+import { PROJECTS } from '../data/projects'
 
 export default function Discuss() {
   const [i, setI] = useState(0)
@@ -63,12 +63,9 @@ export default function Discuss() {
                 <div className="dp-stack">{p.stack.map((t) => <span key={t}>{t}</span>)}</div>
                 <div className="dp-links">
                   {p.links.map((l) => (
-                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                    <a key={l.href} href={l.href} data-k={l.kind} target="_blank" rel="noopener noreferrer"><span>{l.label}</span></a>
                   ))}
                 </div>
-                <a className="dp-cta" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Project: ' + p.title)}`}>
-                  Discuss this project <i>→</i>
-                </a>
               </div>
             </section>
           ))}
