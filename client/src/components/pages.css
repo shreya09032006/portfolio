@@ -420,3 +420,12 @@
 .shot .sh-links a{font-size:17px;padding:11px 15px;gap:8px}
 .shot .sh-links a::before{width:24px;height:24px;font-size:12px}
 .shot .sh-links a[data-k=repo]::before{width:auto;height:24px;padding:0 8px;font-size:13px}
+
+/* taller semester cards */
+.ac-grid{grid-auto-rows:auto}
+
+/* certificate cards: fill the same height as the stats column, paper sits on a cream mat */
+.ac-right{justify-content:stretch}
+.ac-grid{flex:1;min-height:0;align-content:stretch;grid-auto-rows:minmax(0,1fr)}
+.sem-img{flex:1;min-height:0;aspect-ratio:auto;padding:10px 10px 8px;background:var(--pg-cream);display:flex;align-items:center;justify-content:center}
+.sem-img img{width:100%;height:100%;object-fit:contain;background:transparent}

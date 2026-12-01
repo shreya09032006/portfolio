@@ -344,7 +344,8 @@ L(window).addEventListener('keydown',e=>{
   else if(k==='ArrowRight'){ if(mode==='case'){ e.preventDefault(); next(); } }
   else if(k==='ArrowLeft'){ if(mode==='case'){ e.preventDefault(); prev(); } }
 });
-L($('#t4')).addEventListener('click',e=>{ e.preventDefault(); if(mode==='hero') toCase(); });
+const toCaseSoon=(n=0)=>{ if(busy&&n<40){ setTimeout(()=>toCaseSoon(n+1),120); return; } if(mode==='hero') toCase(); };
+L($('#t4')).addEventListener('click',e=>{ e.preventDefault(); toCaseSoon(); });
 L($('#t1')).addEventListener('click',()=>{ if(mode==='case') toHero(); });
 L($('#logo')).addEventListener('click',()=>{ toHero(); });
 [['#t3','academics'],['#t7','achievements'],['#t5','experience'],['#t6','contact']].forEach(([s,p])=>L($(s)).addEventListener('click',e=>{
@@ -374,7 +375,7 @@ fillCase(0);
 place('hero');
 document.body.classList.add('busy');
 boot();
-window.__hal={toCase,toHero,swapTo,get mode(){return mode},get busy(){return busy}};
+window.__hal={toCase,toCaseSoon,toHero,swapTo,get mode(){return mode},get busy(){return busy}};
 
   return ()=>{
     dead=true; document.body.classList.remove('is-last');

@@ -132,7 +132,7 @@ export default function Pages() {
     lock.current = false
     if (goCase.current) {
       goCase.current = false
-      setTimeout(() => (window as any).__hal?.toCase?.(), 120)
+      setTimeout(() => (window as any).__hal?.toCaseSoon?.(), 120)
     }
   }, [])
 
