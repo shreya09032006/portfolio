@@ -414,3 +414,9 @@
 .shot .sh-links a{font-size:19px;padding:12px 20px;gap:9px}
 .shot .sh-links a::before{width:26px;height:26px;font-size:13px}
 .shot .sh-links a[data-k=repo]::before{width:auto;height:26px;padding:0 9px;font-size:14px}
+
+/* link buttons on one line */
+.shot .sh-links{flex-wrap:nowrap;gap:8px}
+.shot .sh-links a{font-size:17px;padding:11px 15px;gap:8px}
+.shot .sh-links a::before{width:24px;height:24px;font-size:12px}
+.shot .sh-links a[data-k=repo]::before{width:auto;height:24px;padding:0 8px;font-size:13px}
