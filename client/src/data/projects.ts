@@ -40,8 +40,8 @@ export const PROJECTS: Project[] = [
     facts: ['Four algorithms tuned with grid search and cross-validation per disease', 'Voice or text form filling', 'Educational use only, not medical advice'],
     links: [
       { label: 'Video', href: 'https://lnkd.in/p/d-cyCzYN', kind: 'video' },
-      { label: 'Live site', href: 'https://lnkd.in/dTEvKxQt', kind: 'live' },
-      { label: 'Code', href: 'https://lnkd.in/df2ua6iF', kind: 'repo' },
+      { label: 'Live site', href: 'https://code-alpha-disease-prediction-sigma.vercel.app', kind: 'live' },
+      { label: 'Code', href: 'https://github.com/shreya09032006/CodeAlpha_DiseasePrediction', kind: 'repo' },
     ],
   },
   {
@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
     facts: ['62-class EMNIST model says “case unclear” instead of guessing', 'History and insights dashboard for every scan', 'Predictions averaged over image variants for reliability'],
     links: [
       { label: 'Video', href: 'https://lnkd.in/p/dpEjrcjy', kind: 'video' },
-      { label: 'Code', href: 'https://lnkd.in/dNBR6pcX', kind: 'repo' },
+      { label: 'Code', href: 'https://github.com/shreya09032006/CodeAlpha_HandwrittenCharacterRecognition', kind: 'repo' },
     ],
   },
   {
@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
     facts: ['Voice model went from 51% to 78% on unseen speakers', 'Data split by speaker so the score reflects real use', 'Trained on RAVDESS, TESS and FER2013'],
     links: [
       { label: 'Video', href: 'https://lnkd.in/p/d-YxCrKn', kind: 'video' },
-      { label: 'Code', href: 'https://lnkd.in/d-h-Z3By', kind: 'repo' },
+      { label: 'Code', href: 'https://github.com/shreya09032006/CodeAlpha_EmotionRecognition', kind: 'repo' },
     ],
   },
 ]
