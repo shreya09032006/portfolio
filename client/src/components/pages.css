@@ -327,3 +327,18 @@
 
 /* achievements now reuse the experience timeline */
 .hack-left{justify-content:flex-start;margin-top:6px}
+
+/* discuss slideshow: richer project info */
+.dp-media img{width:100%;height:100%;object-fit:cover;display:block}
+.dp-info{gap:10px}
+.dp-info p{font-size:clamp(13px,1.05vw,15.5px);line-height:1.5}
+.dp-facts{flex-direction:column;gap:5px!important}
+.dp-facts li{background:none!important;padding:0 0 0 16px!important;border-radius:0!important;font-weight:600!important;letter-spacing:.02em!important;font-size:12.5px!important;text-transform:none;opacity:.85;position:relative}
+.dp-facts li::before{content:'';position:absolute;left:0;top:.45em;width:7px;height:7px;border-radius:50%;background:var(--pg-gold)}
+.dp-stack{display:flex;flex-wrap:wrap;gap:6px}
+.dp-stack span{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.dp-links{display:flex;flex-wrap:wrap;gap:8px}
+.dp-links a{text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;padding:9px 14px;border-radius:20px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:background .25s,color .25s}
+.dp-links a:hover{background:#fff;color:#0d0f0e}
+.dp-view{align-items:flex-start}
+.dp-slide{align-items:start}

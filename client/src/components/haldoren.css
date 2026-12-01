@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
 .lap .shadow{position:absolute;left:60px;right:60px;top:662px;height:36px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(18px);z-index:-1}
 .screen{position:absolute;left:54.8px;top:23.7px;width:894.4px;height:604.7px;border-radius:3px;background:#000;overflow:hidden;opacity:0}
 .screen::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%)}
-.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0;user-select:none}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
 .screen-hit{left:272.8px;top:102.7px;width:894.4px;height:604.7px;z-index:9;cursor:pointer;display:none}
 body.is-case .screen-hit{display:block}
@@ -124,6 +124,9 @@ body.is-case .hint{pointer-events:auto;cursor:pointer}
 .desc .k{font-weight:700;font-size:calc(17*var(--n));letter-spacing:-.02em}
 .desc p{margin-top:calc(14*var(--n));font-size:calc(15*var(--n));line-height:1.36;font-weight:500;color:rgba(255,255,255,.92)}
 .desc .num{margin-top:calc(22*var(--n));font-size:calc(12*var(--n));letter-spacing:.16em;font-weight:700;color:rgba(255,255,255,.7)}
+.desc .lk{display:flex;flex-wrap:wrap;gap:calc(7*var(--n));margin-top:calc(16*var(--n));pointer-events:auto}
+.desc .lk a{position:relative;z-index:12;text-decoration:none;font-size:calc(11.5*var(--n));font-weight:700;letter-spacing:.04em;color:#0d0f0e;background:#fff;padding:calc(7*var(--n)) calc(12*var(--n));border-radius:calc(20*var(--n));white-space:nowrap;transition:background .25s,transform .25s}
+.desc .lk a:hover{background:#f4d58d;transform:translateY(-2px)}
 
 .nav-case{position:absolute;bottom:calc(150*var(--n));display:flex;flex-direction:column;align-items:center;gap:calc(9*var(--n));opacity:0;pointer-events:none;transition:opacity .3s}
 .nav-case.prev{left:calc(95*var(--n))}
@@ -171,6 +174,8 @@ body.is-case .nav-case.dim{opacity:.45}
   .desc .k{font-size:15px}
   .desc p{font-size:13.5px;margin-top:8px}
   .desc .num{display:none}
+  .desc .lk{justify-content:center;gap:8px;margin-top:12px}
+  .desc .lk a{font-size:12px;padding:8px 14px;border-radius:20px}
   .nav-case{bottom:calc(env(safe-area-inset-bottom,0px) + 2.2vh);flex-direction:row;gap:10px}
   .nav-case.prev{left:6vw}
   .nav-case.next{right:6vw;flex-direction:row-reverse}

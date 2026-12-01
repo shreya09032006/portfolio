@@ -50,9 +50,10 @@ export default function Haldoren() {
             <div className="lid" />
             <div className="glass" />
             <div className="screen" id="screen">
-              <video muted loop playsInline crossOrigin="anonymous" preload="auto" data-i="0" />
-              <video muted loop playsInline crossOrigin="anonymous" preload="none" data-i="1" />
-              <video muted loop playsInline crossOrigin="anonymous" preload="none" data-i="2" />
+              <img alt="" draggable={false} data-i="0" />
+              <img alt="" draggable={false} data-i="1" />
+              <img alt="" draggable={false} data-i="2" />
+              <img alt="" draggable={false} data-i="3" />
               <div className="flash" id="flash" />
             </div>
             <div className="base" />
@@ -135,6 +136,7 @@ export default function Haldoren() {
           <div className="k" id="dKey" />
           <p id="dText" />
           <div className="num" id="dNum" />
+          <div className="lk" id="dLinks" />
         </div>
 
         <button className="nav-case prev" id="prev" aria-label="previous case">

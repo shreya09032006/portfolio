@@ -1,6 +1,7 @@
 // @ts-nocheck
 /* Haldoren hero engine: camera pose, entrance, laptop dive, case switching.
    Ported 1:1 from the single-file build; returns a cleanup for React (StrictMode-safe). */
+import { PROJECTS } from '../data/projects';
 export function initHaldoren(host){
 
 
@@ -9,11 +10,7 @@ const HX=u=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURICompo
 const CF='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
 const BADGE='https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent(CF+'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png')+'&w=1200&q=85';
 const R2='https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/';
-const CASES=[
-  {v:R2+'vell-lookbook.mp4',title:'VELL LOOKBOOK',rows:['STUDIO VELL','E-COMMERCE','2026'],key:'// vell lookbook',text:'— a runway lookbook where every look steps forward on scroll and the cart follows along.'},
-  {v:R2+'vasari-vhs-hero.mp4',title:'VASARI SHELF',rows:['VASARI ARCHIVE','PORTFOLIO','2026'],key:'// vasari shelf',text:'— a director’s archive told as a shelf of tapes: pull one out and its story plays.'},
-  {v:R2+'living-portrait-hero.mp4',title:'MINA PORTRAIT',rows:['MINA 3D','PERSONAL SITE','2025'],key:'// mina portrait',text:'— a 3D creator’s homepage where the portrait follows your cursor and pulls faces.'}
-];
+const CASES=PROJECTS.map(p=>({v:p.img,title:p.title,rows:p.rows,key:p.key,text:p.short,links:p.links}));
 
 /* ================= helpers ================= */
 const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
@@ -38,7 +35,7 @@ const screen=$('#screen'), flash=$('#flash'), screenHit=$('#screenHit');
 const mwm=$('#mwm'), mscript=$('#mscript'), mbadge=$('#mbadge');
 const ticket=$('#ticket'), desc=$('#desc'), prevBtn=$('#prev'), nextBtn=$('#next');
 const tags=[$('#t1'),$('#t4'),$('#t3'),$('#t7'),$('#t5'),$('#t6')], hint=$('#hint');
-const vids=$$('.screen video'); vids.forEach(v=>{v.muted=true;});
+const vids=$$('.screen img'); vids.forEach(v=>{ v.pause=()=>{}; v.play=()=>Promise.resolve(); v.load=()=>{}; });
 
 /* badge image + head-and-shoulders photo from the cutout */
 const badgeImg=$('#badgeImg');
@@ -196,8 +193,10 @@ function fillCase(i){
   $('#dKey').textContent=c.key; $('#dText').textContent=c.text;
   $('#dNum').textContent=String(i+1).padStart(2,'0')+' / '+String(CASES.length).padStart(2,'0');
   prevBtn.classList.toggle('dim',i===0);
+  const lk=$('#dLinks'); lk.textContent='';
+  (c.links||[]).forEach(l=>{ const a=document.createElement('a'); a.href=l.href; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=l.label; lk.appendChild(a); });
 }
-function ensure(i){ const v=vids[i]; if(!v.src){ v.src=CASES[i].v; v.load(); } return v; }
+function ensure(i){ const v=vids[i]; if(!v.getAttribute('src')){ v.src=CASES[i].v; } return v; }
 function playOnly(i){
   vids.forEach((v,k)=>{ if(k!==i){ v.pause(); } });
   const v=ensure(i); try{ v.currentTime=0; }catch(e){} const p=v.play(); if(p&&p.catch) p.catch(()=>{});
