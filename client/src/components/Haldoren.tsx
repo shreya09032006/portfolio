@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import './haldoren.css'
+import ScreenShots from './ScreenShots'
 import { initHaldoren } from './heroEngine'
 
 /**
@@ -50,10 +51,7 @@ export default function Haldoren() {
             <div className="lid" />
             <div className="glass" />
             <div className="screen" id="screen">
-              <img alt="" draggable={false} data-i="0" />
-              <img alt="" draggable={false} data-i="1" />
-              <img alt="" draggable={false} data-i="2" />
-              <img alt="" draggable={false} data-i="3" />
+              <ScreenShots />
               <div className="flash" id="flash" />
             </div>
             <div className="base" />

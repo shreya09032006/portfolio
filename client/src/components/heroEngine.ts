@@ -35,7 +35,7 @@ const screen=$('#screen'), flash=$('#flash'), screenHit=$('#screenHit');
 const mwm=$('#mwm'), mscript=$('#mscript'), mbadge=$('#mbadge');
 const ticket=$('#ticket'), desc=$('#desc'), prevBtn=$('#prev'), nextBtn=$('#next');
 const tags=[$('#t1'),$('#t4'),$('#t3'),$('#t7'),$('#t5'),$('#t6')], hint=$('#hint');
-const vids=$$('.screen img'); vids.forEach(v=>{ v.pause=()=>{}; v.play=()=>Promise.resolve(); v.load=()=>{}; });
+const vids=$$('.screen .shot'); vids.forEach(v=>{ v.pause=()=>{}; v.play=()=>Promise.resolve(); v.load=()=>{}; });
 
 /* badge image + head-and-shoulders photo from the cutout */
 const badgeImg=$('#badgeImg');
@@ -344,9 +344,10 @@ L(window).addEventListener('keydown',e=>{
   else if(k==='ArrowRight'){ if(mode==='case'){ e.preventDefault(); next(); } }
   else if(k==='ArrowLeft'){ if(mode==='case'){ e.preventDefault(); prev(); } }
 });
+L($('#t4')).addEventListener('click',e=>{ e.preventDefault(); if(mode==='hero') toCase(); });
 L($('#t1')).addEventListener('click',()=>{ if(mode==='case') toHero(); });
 L($('#logo')).addEventListener('click',()=>{ toHero(); });
-[['#t3','academics'],['#t7','achievements'],['#t4','discuss'],['#t5','experience'],['#t6','contact']].forEach(([s,p])=>L($(s)).addEventListener('click',e=>{
+[['#t3','academics'],['#t7','achievements'],['#t5','experience'],['#t6','contact']].forEach(([s,p])=>L($(s)).addEventListener('click',e=>{
   e.preventDefault();
   const r=e.currentTarget.getBoundingClientRect();
   window.dispatchEvent(new CustomEvent('hal:nav',{detail:{page:p,x:r.left+r.width/2,y:r.top+r.height/2}}));

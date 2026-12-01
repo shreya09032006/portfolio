@@ -52,7 +52,7 @@ export default function Discuss() {
           {PROJECTS.map((p, k) => (
             <section className={'dp-slide' + (k === i ? ' on' : '')} key={p.title} aria-hidden={k !== i}>
               <div className="dp-media">
-                <img src={p.img} alt={p.title + ' homepage'} draggable={false} loading={k === 0 ? 'eager' : 'lazy'} />
+                <img style={{ background: p.bg }} src={p.img} alt={p.title + ' homepage'} draggable={false} loading={k === 0 ? 'eager' : 'lazy'} />
               </div>
               <div className="dp-info">
                 <span className="dp-count">{String(k + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}</span>

@@ -126,9 +126,14 @@ export default function Pages() {
     setLayers((l) => l.map((L, i) => (i === l.length - 1 ? { ...L, closing: true, x, y } : L)))
   }, [])
 
+  const goCase = useRef(false)
   const closed = useCallback(() => {
     setLayers([])
     lock.current = false
+    if (goCase.current) {
+      goCase.current = false
+      setTimeout(() => (window as any).__hal?.toCase?.(), 120)
+    }
   }, [])
 
   const center = (el: HTMLElement) => {
@@ -138,6 +143,7 @@ export default function Pages() {
   const onItem = useCallback((it: NavItem, el: HTMLElement) => {
     const [x, y] = center(el)
     if (it.id === 'studio') close(x, y)
+    else if (it.id === 'discuss') { if (ref.current.length) { goCase.current = true; close(x, y) } }
     else if (it.page) open(it.page, x, y)
   }, [open, close])
   const go = useCallback((page: PageId, el: HTMLElement) => { const [x, y] = center(el); open(page, x, y) }, [open])
