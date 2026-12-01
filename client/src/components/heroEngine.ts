@@ -18,10 +18,11 @@ const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const L=t=>({addEventListener:(ty,fn,o)=>{t.addEventListener(ty,fn,o);cleanups.push(()=>t.removeEventListener(ty,fn,o));}});
   const preEls=[...host.querySelectorAll('.pre')];
 const root=document.documentElement;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let FAST=false;
+const wait=ms=>new Promise(r=>setTimeout(r,FAST?0:ms));
 const raf=()=>new Promise(r=>requestAnimationFrame(r));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const D=ms=>RM?0:ms;
+const D=ms=>(RM||FAST)?0:ms;
 const EASE='cubic-bezier(.2,.8,.2,1)', SMOOTH='cubic-bezier(.65,0,.35,1)';
 function anim(el,kf,o){
   el.getAnimations().forEach(a=>{ if(!a.__keep) a.cancel(); });
@@ -375,7 +376,8 @@ fillCase(0);
 place('hero');
 document.body.classList.add('busy');
 boot();
-window.__hal={toCase,toCaseSoon,toHero,swapTo,get mode(){return mode},get busy(){return busy}};
+const homeFast=async()=>{ for(let i=0;i<60&&busy;i++) await new Promise(r=>setTimeout(r,60)); if(mode!=='case') return; FAST=true; try{ await toHero(); } finally{ FAST=false; } };
+window.__hal={homeFast,toCase,toCaseSoon,toHero,swapTo,get mode(){return mode},get busy(){return busy}};
 
   return ()=>{
     dead=true; document.body.classList.remove('is-last');

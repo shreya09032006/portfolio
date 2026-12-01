@@ -145,7 +145,7 @@ export default function Pages() {
     if (it.id === 'studio') {
       /* the laptop page sits under the overlay: send it home first so it never flashes while we reveal */
       const h = (window as any).__hal
-      if (h && h.mode === 'case') { h.toHero(); setTimeout(() => close(x, y), 750) } else close(x, y)
+      if (h && h.mode === 'case') h.homeFast().then(() => close(x, y)); else close(x, y)
     }
     else if (it.id === 'discuss') { if (ref.current.length) { goCase.current = true; close(x, y) } }
     else if (it.page) open(it.page, x, y)
