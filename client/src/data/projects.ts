@@ -3,6 +3,7 @@ export const EMAIL = 'mhatreshreya111@gmail.com'
 export type Link = { label: string; href: string; kind: 'video' | 'repo' | 'live' }
 export type Project = {
   img: string
+  bg: string
   title: string
   key: string
   rows: [string, string, string]
@@ -15,7 +16,8 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    img: '/projects/studygenie.webp',
+    img: '/projects/studygenie-full.webp',
+    bg: 'linear-gradient(#f8f9fc 50%,#f8f9fc 50%)',
     title: 'STUDY GENIE',
     key: '// study genie',
     rows: ['FULL STACK', 'AI STUDY APP', 'REACT · NODE · MONGO'],
@@ -30,7 +32,8 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    img: '/projects/curasense.webp',
+    img: '/projects/curasense-full.webp',
+    bg: 'linear-gradient(#240b18 50%,#300c1a 50%)',
     title: 'CURASENSE AI',
     key: '// curasense ai',
     rows: ['MACHINE LEARNING', 'HEALTH PREDICTION', 'REACT · FASTAPI'],
@@ -45,7 +48,8 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    img: '/projects/inklens.webp',
+    img: '/projects/inklens-full.webp',
+    bg: 'linear-gradient(#a4a1c1 50%,#d1d2f6 50%)',
     title: 'INKLENS',
     key: '// inklens',
     rows: ['MACHINE LEARNING', 'HANDWRITING OCR', 'CNN · TROCR'],
@@ -59,7 +63,8 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    img: '/projects/moodbee.webp',
+    img: '/projects/moodbee-full.webp',
+    bg: 'linear-gradient(#e3ddf9 50%,#6b5b7f 50%)',
     title: 'MOODBEE',
     key: '// moodbee',
     rows: ['MACHINE LEARNING', 'MOOD DETECTION', 'WAV2VEC2 · RESNET18'],
