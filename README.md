@@ -1,12 +1,36 @@
-# Shreya Mhatre — Portfolio
+<h1 align="center">Shreya Mhatre — Portfolio</h1>
 
-An interactive, scroll-driven portfolio for **Shreya Mhatre**, an AI-ML & Cloud Engineer and B.Tech Computer Engineering student at Pillai College of Engineering. Built with the MERN stack: a React + TypeScript front end and an Express + MongoDB back end.
-
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,nodejs,express,mongodb,html,css,git,github&perline=11" alt="React, TypeScript, Vite, Tailwind CSS, Node.js, Express, MongoDB, HTML, CSS, Git, GitHub" />
+<p align="center">
+  <b>An interactive, scroll-driven portfolio: a studio hero, projects on a laptop screen, and page-to-page reveals.</b>
 </p>
 
-![Studio / hero](docs/screenshots/01-studio.png)
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white" />
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-18%2B-5FA04E?style=flat&logo=nodedotjs&logoColor=white" />
+  <img alt="Express" src="https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white" />
+  <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white" />
+</p>
+
+<p align="center">
+  <b>👩‍💻 AI-ML &amp; Cloud Engineer</b> &nbsp;|&nbsp; <b>🎓 B.Tech Computer Engineering, Pillai College of Engineering</b>
+</p>
+
+<p align="center">
+  <b>🐙 <a href="https://github.com/shreya09032006">GitHub</a></b> &nbsp;|&nbsp;
+  <b>💼 <a href="https://www.linkedin.com/in/shreya-mhatre-a62abb335">LinkedIn</a></b> &nbsp;|&nbsp;
+  <b>✉️ <a href="mailto:mhatreshreya111@gmail.com">Email</a></b>
+</p>
+
+<p align="center">
+  <b>🚀 Featured projects:</b> <a href="#projects-featured">Study Genie · CuraSense AI · InkLens · Moodbee</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/01-studio.png" alt="Studio / hero" />
+</p>
 
 ## Highlights
 
