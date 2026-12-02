@@ -2,6 +2,10 @@
 
 An interactive, scroll-driven portfolio for **Shreya Mhatre**, an AI-ML & Cloud Engineer and B.Tech Computer Engineering student at Pillai College of Engineering. Built with the MERN stack: a React + TypeScript front end and an Express + MongoDB back end.
 
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,nodejs,express,mongodb,html,css,git,github&perline=11" alt="React, TypeScript, Vite, Tailwind CSS, Node.js, Express, MongoDB, HTML, CSS, Git, GitHub" />
+</p>
+
 ![Studio / hero](docs/screenshots/01-studio.png)
 
 ## Highlights
